@@ -27,18 +27,10 @@
   box-sizing: border-box;
 }
 
-.addWrap {
-  position: relative;
+/* The "+" menu's button, quiet until under the pointer or open. */
+.add {
   display: flex;
-  align-items: center;
-  flex: 0 0 auto;
-  align-self: center;
-}
-
-.addWrap .addMenu {
-  top: 100%;
-  left: 0;
-  right: auto;
+  flex: none;
 }
 
 .intakeRow {
@@ -49,32 +41,6 @@
   flex: 1 1 auto;
   min-width: 0;
   padding: 2px 0 4px;
-}
-
-.addTrigger {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  width: 22px;
-  height: 22px;
-  padding: 0;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  color: var(--minerva-quiet);
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.addTrigger:hover:not(:disabled) {
-  color: var(--minerva-ink);
-  background: var(--minerva-wash);
-}
-
-.addTrigger:disabled {
-  opacity: 0.45;
-  cursor: wait;
 }
 
 .tagline {
@@ -108,6 +74,56 @@
   border-bottom: 1px solid var(--minerva-ink);
 }
 
+/* The startup splash's look (#global-loader in index.html). */
+.opening {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--minerva-paper);
+  color: var(--minerva-quiet);
+  font-family: var(--minerva-font);
+  font-size: 28px;
+  white-space: nowrap;
+}
+
+.dots span {
+  opacity: 0;
+  animation: blink 1.6s infinite steps(1, end);
+}
+
+.dots span:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.dots span:nth-child(3) {
+  animation-delay: 0.8s;
+}
+
+@keyframes blink {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dots span {
+    opacity: 1;
+    animation: none;
+  }
+}
+
 .whisper {
   margin: 0;
   padding: 4px 6px 4px 0;
@@ -124,34 +140,22 @@
   box-sizing: border-box;
   padding: 10px 14px 12px;
   border: 1px solid var(--minerva-edge);
-  border-radius: 0;
-  background: transparent;
-}
-
-.bookcaseInner {
-  padding: 0;
-  box-sizing: border-box;
 }
 
 .shelfBay {
   display: flex;
   flex-direction: column;
-  gap: 0;
 }
 
 .bayContent {
   position: relative;
   display: flex;
   align-items: stretch;
-  gap: 0;
   min-height: 2.5rem;
-  padding: 0;
 }
 
 .bayContentEmpty {
   min-height: 44px;
-  padding: 0;
-  box-sizing: border-box;
 }
 
 .ghostShelf {
@@ -177,17 +181,24 @@
   flex: 1 1 auto;
   min-width: 0;
   padding: 6px 0 4px;
-  border: none;
-  background: transparent;
 }
 
 .shelfBoard {
   flex: 0 0 auto;
   height: 1px;
   width: 100%;
-  margin: 0;
-  border-radius: 0;
   background: var(--minerva-edge);
+}
+
+/* Cut off with "…"; its tooltip has the whole title. */
+.rowTitle {
+  min-width: 0;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  color: var(--minerva-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .rowOpen {
@@ -203,8 +214,6 @@
   text-align: left;
   font: inherit;
   color: inherit;
-  border-radius: 0;
-  box-shadow: none;
 }
 
 .rowOpen:hover:not(:disabled) {
@@ -220,10 +229,8 @@
   flex: 0 0 auto;
   width: 32px;
   height: 32px;
-  border-radius: 0;
   overflow: hidden;
   border: 1px solid var(--minerva-ink);
-  box-shadow: none;
 }
 
 .rowThumbImg {
@@ -250,16 +257,6 @@
   gap: 10px;
 }
 
-.rowTitle {
-  font-size: 1rem;
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  color: var(--minerva-ink);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .rowDate {
   flex: 0 0 auto;
   font-size: 0.8rem;
@@ -267,37 +264,6 @@
   letter-spacing: 0;
   color: var(--minerva-quiet);
   font-variant-numeric: tabular-nums;
-}
-
-.storyRow:focus-within .scrap,
-.storyRow:hover .scrap {
-  opacity: 1;
-}
-
-.scrap {
-  flex: 0 0 auto;
-  align-self: center;
-  width: 22px;
-  height: 22px;
-  padding: 0;
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  color: var(--minerva-quiet);
-  font-size: 1.1rem;
-  line-height: 1;
-  cursor: pointer;
-  opacity: 0;
-}
-
-.scrap:hover:not(:disabled) {
-  color: var(--minerva-ink);
-  background: transparent;
-}
-
-.scrap:disabled {
-  opacity: 0.25;
-  cursor: wait;
 }
 
 @media (max-width: 540px) {
@@ -319,27 +285,13 @@
   gap: 6px;
 }
 
-.buildInfoButton {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  padding: 0;
-  border: none;
-  background: transparent;
-  color: var(--minerva-quiet);
-  cursor: pointer;
+.buildInfoStamp a {
+  color: inherit;
+  text-decoration: underline;
 }
 
-.buildInfoButton:hover {
+.buildInfoStamp a:hover {
   color: var(--minerva-ink);
-  background: var(--minerva-wash);
-}
-
-.buildInfoButton svg {
-  width: 16px;
-  height: 16px;
-  display: block;
 }
 
 .buildInfoStamp {
