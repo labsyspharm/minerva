@@ -30,6 +30,7 @@ import type { DicomIndex } from "./dicomIndex";
 import { orientationForImage } from "./imageOrientation";
 import { createJpegLayers } from "./jpeg.js";
 import { JPEG_BAKED_CONTRAST_LIMIT } from "./jpegPyramid";
+import { cacheOmeViewerTiles } from "./omeViewerCache";
 import {
   type Loader,
   PlaceholderTileset2D,
@@ -424,11 +425,17 @@ export function useViewerLayers(args: {
     [dicomSettingsWithLive, omeSettingsWithLive, jpegSettingsWithLive],
   );
 
+  const viewerOmeEntries = useMemo(() => {
+    // Release previous tiles when loaders change or export remounts Deck.
+    void remountKey;
+    return cacheOmeViewerTiles(omeLoaderEntries);
+  }, [omeLoaderEntries, remountKey]);
+
   const imageLayers = useMemo(
     () =>
       buildImageLayers({
         dicomIndexList,
-        omeLoaderEntries,
+        omeLoaderEntries: viewerOmeEntries,
         jpegLoaderEntries,
         // Live rendering must reach layers (not only mainSettingsList props).
         dicomSettingsList: dicomSettingsWithLive,
@@ -441,7 +448,7 @@ export function useViewerLayers(args: {
       }),
     [
       dicomIndexList,
-      omeLoaderEntries,
+      viewerOmeEntries,
       jpegLoaderEntries,
       dicomSettingsWithLive,
       omeSettingsWithLive,

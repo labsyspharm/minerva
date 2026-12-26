@@ -55,6 +55,11 @@ import {
   WAYPOINT_TRANSITION_INTERPOLATOR,
   withOrthoZoom,
 } from "@/lib/viewer/viewerViewport";
+import {
+  readWaypointTiming,
+  saveWaypointTiming,
+  WAYPOINT_TIMINGS,
+} from "@/lib/viewer/waypointTiming";
 import { getWaypointViewState } from "@/lib/waypoints/waypoint";
 import {
   WAYPOINT_THUMBNAIL_JPEG_QUALITY,
@@ -65,7 +70,6 @@ import styles from "./ImageViewer.module.css";
 /** Keep in sync with `OrthographicView({ id })` below. */
 const ORTHO_VIEW_ID = "ortho";
 
-const WAYPOINT_FLY_MS = 1400;
 /** Wheel flickers isZooming off between notches; wait before syncing React. */
 const CAMERA_IDLE_COMMIT_MS = 160;
 const easeInOutCubic = (t: number) =>
@@ -665,6 +669,7 @@ export const ImageViewer = (props: ImageViewerProps) => {
   const viewportSizeRef = useRef(viewportSize);
   viewportSizeRef.current = viewportSize;
   const hasInitialized = useRef(false);
+  const [waypointMs, setWaypointMs] = useState(readWaypointTiming);
   const waypointTransitionGenRef = useRef(0);
   const inTransitionRef = useRef(false);
   /** True while pan/zoom/drag/transition is active, until idle-commit debounce fires. */
@@ -880,9 +885,19 @@ export const ImageViewer = (props: ImageViewerProps) => {
       height: viewportH,
     } as OrthographicViewState;
 
+    // Deck skips onTransitionEnd for a zero-duration jump. Commit both
+    // the idle snapshot and the Deck seed here, invalidating any prior fly.
+    if (waypointMs === 0) {
+      inTransitionRef.current = false;
+      flySeedViewsRef.current = null;
+      commitIdleCamera(settled, true);
+      clearTargetWaypointCamera();
+      return;
+    }
+
     const next = {
       ...settled,
-      transitionDuration: WAYPOINT_FLY_MS,
+      transitionDuration: waypointMs,
       transitionInterpolator: WAYPOINT_TRANSITION_INTERPOLATOR,
       transitionEasing: easeInOutCubic,
       onTransitionEnd: () => {
@@ -920,6 +935,7 @@ export const ImageViewer = (props: ImageViewerProps) => {
     clearTargetWaypointCamera();
   }, [
     targetWaypointCamera,
+    waypointMs,
     viewportSize.width,
     viewportSize.height,
     refImageWidth,
@@ -1327,7 +1343,7 @@ export const ImageViewer = (props: ImageViewerProps) => {
           <div
             className={styles.viewerInfoPanel}
             role="dialog"
-            aria-label="Image list and resolution"
+            aria-label="Image list, resolution and waypoint timing"
           >
             <div className={styles.viewerInfoPanelHead}>
               <span>Images</span>
@@ -1349,6 +1365,23 @@ export const ImageViewer = (props: ImageViewerProps) => {
                 ))}
               </output>
             ) : null}
+            <label className={styles.waypointTiming}>
+              Waypoint transition
+              <select
+                value={waypointMs}
+                onChange={(event) => {
+                  const ms = Number(event.currentTarget.value);
+                  setWaypointMs(ms);
+                  saveWaypointTiming(ms);
+                }}
+              >
+                {WAYPOINT_TIMINGS.map(([ms, label]) => (
+                  <option key={ms} value={ms}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
             <div
               className={styles.viewerInfoStamp}
               title={[BUILD_STAMP?.title, navigator.userAgent]
@@ -1365,7 +1398,8 @@ export const ImageViewer = (props: ImageViewerProps) => {
         <button
           type="button"
           className={styles.viewerInfoButton}
-          aria-label="Image list and resolution"
+          aria-label="Image list, resolution and waypoint timing"
+          title="Images and waypoint timing"
           aria-expanded={pyramidInfoOpen}
           onClick={() => setPyramidInfoOpen((open) => !open)}
         >
