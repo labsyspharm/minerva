@@ -6085,308 +6085,6 @@ body[data-color-mode*='light'] {
 .waypointMarkdownEditorDetail .w-md-editor-show-edit .w-md-editor-input {
   width: 100%;
 }
-._main_1mr4r_1 {
-  position: relative;
-  height: 100%;
-}
-
-._viewerInfo_1mr4r_6 {
-  position: absolute;
-  right: 8px;
-  bottom: 8px;
-  z-index: 2;
-  pointer-events: none;
-}
-
-._viewerInfoButton_1mr4r_14,
-._viewerInfoPanel_1mr4r_15 {
-  pointer-events: auto;
-}
-
-/* Waypoint lens, after Minerva Story 1.x: a white edge with opacity sliding
-   over the top, resize at the lower right and magnification sliding under the
-   bottom (angles in LensRing). */
-/* Only the body and the caps take the pointer; the rest inherits none. */
-._lensRing_1mr4r_23 {
-  position: absolute;
-  z-index: 2;
-  pointer-events: none;
-}
-
-._lensBody_1mr4r_29 {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: auto;
-  cursor: grab;
-  touch-action: none;
-}
-
-._lensBody_1mr4r_29:active {
-  cursor: grabbing;
-}
-
-._lensRingSvg_1mr4r_41 {
-  position: absolute;
-  inset: 0;
-  overflow: visible;
-}
-
-._lensEdge_1mr4r_47,
-._lensCap_1mr4r_48 {
-  stroke: #fff;
-  stroke-width: 2;
-}
-
-._lensEdge_1mr4r_47 {
-  fill: none;
-}
-
-._lensCap_1mr4r_48 {
-  fill: hsla(0, 0%, 0%, 0.8);
-  pointer-events: all;
-  cursor: grab;
-  touch-action: none;
-}
-
-._lensCap_1mr4r_48:active {
-  cursor: grabbing;
-}
-
-._lensResizeCap_1mr4r_68,
-._lensResizeCap_1mr4r_68:active {
-  cursor: nwse-resize;
-}
-
-._lensResizeArrow_1mr4r_73 {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* The lens's own spinner while tiles under it load, on a disc like the caps
-   so it reads on light and dark images. It waits a moment before showing, so
-   tiles that arrive quickly (a pan, a zoom step) do not make it flash. */
-._lensSpinner_1mr4r_84 {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: hsla(0, 0%, 0%, 0.6);
-  transform: translate(-50%, -50%);
-  animation: _lensSpinnerIn_1mr4r_1 0.15s ease-out 0.25s both;
-}
-
-@keyframes _lensSpinnerIn_1mr4r_1 {
-  from {
-    opacity: 0;
-  }
-}
-
-/* Cap labels (opacity percentage, magnification); sized to fit inside a cap. */
-._lensLabel_1mr4r_103 {
-  fill: #fff;
-  font-size: 10px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  text-anchor: middle;
-  dominant-baseline: central;
-  user-select: none;
-}
-
-/* Playback: names the lens group and turns the lens off/on (also "L"). */
-._lensChip_1mr4r_114 {
-  position: absolute;
-  left: 50%;
-  bottom: 8px;
-  z-index: 2;
-  transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  max-width: min(60%, 320px);
-  padding: 4px 10px 4px 8px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.62);
-  color: #fff;
-  font-size: 12px;
-  line-height: 1.2;
-  cursor: pointer;
-}
-
-._lensChip_1mr4r_114:is(:hover, :focus-visible) {
-  background: rgba(0, 0, 0, 0.82);
-}
-
-._lensChip_1mr4r_114[aria-pressed="false"] {
-  color: rgba(255, 255, 255, 0.7);
-}
-
-._lensChip_1mr4r_114 svg {
-  flex: none;
-  width: 14px;
-  height: 14px;
-  stroke: currentColor;
-}
-
-._lensChipLabel_1mr4r_149 {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-._viewerInfoButton_1mr4r_14 {
-  display: grid;
-  place-items: center;
-  width: 18px;
-  height: 18px;
-  padding: 0;
-  border: none;
-  background: none;
-  cursor: pointer;
-}
-
-._viewerInfoButton_1mr4r_14 svg {
-  width: 16px;
-  height: 16px;
-  display: block;
-}
-
-._viewerInfoPanel_1mr4r_15 {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 6px);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  width: max-content;
-  max-width: min(320px, 80vw);
-  padding: 6px 8px 8px;
-  border-radius: 4px;
-  background: rgba(0, 0, 0, 0.88);
-  color: #fff;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-  font-size: 12px;
-  line-height: 1.35;
-  font-variant-numeric: tabular-nums;
-}
-
-._viewerInfoPanelHead_1mr4r_191 {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-._viewerInfoClose_1mr4r_201 {
-  width: 22px;
-  height: 22px;
-  margin: -4px -4px -4px 0;
-  padding: 0;
-  border: none;
-  border-radius: 2px;
-  background: transparent;
-  color: #fff;
-  font-size: 16px;
-  line-height: 1;
-  cursor: pointer;
-}
-
-._viewerInfoList_1mr4r_215 {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  margin: 0;
-  padding: 0;
-  border: none;
-}
-
-._viewerInfoList_1mr4r_215 div {
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-._viewerInfoStamp_1mr4r_232 {
-  margin-top: 2px;
-  padding-top: 4px;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 11px;
-  white-space: nowrap;
-}
-
-/* Styled like the stamp: a colophon line, not a call to action. */
-._viewerInfoFooter_1mr4r_242 {
-  padding-top: 4px;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-._viewerInfoFooter_1mr4r_242 button {
-  padding: 0;
-  border: none;
-  background: none;
-  color: rgba(255, 255, 255, 0.72);
-  font: inherit;
-  font-size: 11px;
-  cursor: pointer;
-}
-
-._viewerInfoFooter_1mr4r_242 button:is(:hover, :focus-visible):not(:disabled) {
-  color: #fff;
-  text-decoration: underline;
-}
-
-._viewerInfoFooter_1mr4r_242 button:disabled {
-  cursor: progress;
-}
-
-@media (max-width: 720px) {
-  ._viewerInfo_1mr4r_6 {
-    right: 4px;
-    bottom: 4px;
-  }
-
-  ._viewerInfoButton_1mr4r_14 {
-    width: 14px;
-    height: 14px;
-  }
-
-  ._viewerInfoButton_1mr4r_14 svg {
-    width: 12px;
-    height: 12px;
-  }
-
-  ._viewerInfoPanel_1mr4r_15 {
-    max-width: min(240px, 70vw);
-    padding: 4px 6px 6px;
-    font-size: 11px;
-  }
-
-  ._viewerInfoClose_1mr4r_201 {
-    width: 20px;
-    height: 20px;
-    font-size: 15px;
-  }
-}
-
-._squareViewportOverlay_1mr4r_295 {
-  position: absolute;
-  pointer-events: none;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  box-sizing: border-box;
-}
 ._sidebarHost_2do94_1 {
   grid-column: 1;
   grid-row: 1;
@@ -8386,6 +8084,301 @@ body[data-color-mode*='light'] {
 
 ._knob_y32ny_33:active {
   cursor: grabbing;
+}
+._main_1f6ai_1 {
+  position: relative;
+  height: 100%;
+}
+
+._viewerInfo_1f6ai_6 {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+._viewerInfoButton_1f6ai_14,
+._viewerInfoPanel_1f6ai_15 {
+  pointer-events: auto;
+}
+
+/* Waypoint lens. Only the body and the caps take the pointer. */
+._lensRing_1f6ai_20 {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+._lensBody_1f6ai_26 {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+
+._lensBody_1f6ai_26:active {
+  cursor: grabbing;
+}
+
+._lensRingSvg_1f6ai_38 {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+._lensEdge_1f6ai_44,
+._lensCap_1f6ai_45 {
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+._lensEdge_1f6ai_44 {
+  fill: none;
+}
+
+._lensCap_1f6ai_45 {
+  fill: hsla(0, 0%, 0%, 0.8);
+  pointer-events: all;
+  cursor: grab;
+  touch-action: none;
+}
+
+._lensCap_1f6ai_45:active {
+  cursor: grabbing;
+}
+
+._lensResizeCap_1f6ai_65,
+._lensResizeCap_1f6ai_65:active {
+  cursor: nwse-resize;
+}
+
+._lensResizeArrow_1f6ai_70 {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Delayed, so quick tile loads don't flash it. */
+._lensSpinner_1f6ai_79 {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: hsla(0, 0%, 0%, 0.6);
+  transform: translate(-50%, -50%);
+  animation: _lensSpinnerIn_1f6ai_1 0.15s ease-out 0.25s both;
+}
+
+@keyframes _lensSpinnerIn_1f6ai_1 {
+  from {
+    opacity: 0;
+  }
+}
+
+._lensLabel_1f6ai_97 {
+  fill: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+  dominant-baseline: central;
+  user-select: none;
+}
+
+._lensChip_1f6ai_107 {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  z-index: 2;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: min(60%, 320px);
+  padding: 4px 10px 4px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+._lensChip_1f6ai_107:is(:hover, :focus-visible) {
+  background: rgba(0, 0, 0, 0.82);
+}
+
+._lensChip_1f6ai_107[aria-pressed="false"] {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+._lensChip_1f6ai_107 svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+}
+
+._lensChipLabel_1f6ai_142 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+._viewerInfoButton_1f6ai_14 {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+._viewerInfoButton_1f6ai_14 svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+._viewerInfoPanel_1f6ai_15 {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: max-content;
+  max-width: min(320px, 80vw);
+  padding: 6px 8px 8px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.88);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  font-size: 12px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+._viewerInfoPanelHead_1f6ai_184 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+._viewerInfoClose_1f6ai_194 {
+  width: 22px;
+  height: 22px;
+  margin: -4px -4px -4px 0;
+  padding: 0;
+  border: none;
+  border-radius: 2px;
+  background: transparent;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+._viewerInfoList_1f6ai_208 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+._viewerInfoList_1f6ai_208 div {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+._viewerInfoStamp_1f6ai_225 {
+  margin-top: 2px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* Styled like the stamp: a colophon line, not a call to action. */
+._viewerInfoFooter_1f6ai_235 {
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+._viewerInfoFooter_1f6ai_235 button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: rgba(255, 255, 255, 0.72);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+._viewerInfoFooter_1f6ai_235 button:is(:hover, :focus-visible):not(:disabled) {
+  color: #fff;
+  text-decoration: underline;
+}
+
+._viewerInfoFooter_1f6ai_235 button:disabled {
+  cursor: progress;
+}
+
+@media (max-width: 720px) {
+  ._viewerInfo_1f6ai_6 {
+    right: 4px;
+    bottom: 4px;
+  }
+
+  ._viewerInfoButton_1f6ai_14 {
+    width: 14px;
+    height: 14px;
+  }
+
+  ._viewerInfoButton_1f6ai_14 svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  ._viewerInfoPanel_1f6ai_15 {
+    max-width: min(240px, 70vw);
+    padding: 4px 6px 6px;
+    font-size: 11px;
+  }
+
+  ._viewerInfoClose_1f6ai_194 {
+    width: 20px;
+    height: 20px;
+    font-size: 15px;
+  }
+}
+
+._squareViewportOverlay_1f6ai_288 {
+  position: absolute;
+  pointer-events: none;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
 }
 ._scaleBar_1f7kf_1 {
   position: absolute;

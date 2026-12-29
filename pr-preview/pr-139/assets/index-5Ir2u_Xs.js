@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-BWQ6Tpkn.js","./pako.esm-KbdoS3Oq.js","./lerc-D_0JLQZv.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./deflate-FFPGFqky.js","./pako.esm-KbdoS3Oq.js","./lerc-Ced0Z7g1.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -21320,6 +21320,7 @@ let __tla = (async () => {
   const LENS_RADIUS_MIN_PX = 65;
   const LENS_RADIUS_MAX_PX = 600;
   const LENS_MAGNIFICATION_MAX = 20;
+  const formatMagnification = (m2) => `${m2 < 9.95 ? Math.round(m2 * 10) / 10 : Math.round(m2)}\xD7`;
   function patchLens(lens2, patch2) {
     const { groupId = lens2.groupId, radius = lens2.radius, magnification = lens2.magnification ?? 1 } = patch2;
     const times = Math.round(magnification * 100) / 100;
@@ -22517,7 +22518,7 @@ let __tla = (async () => {
     "MODE": "production",
     "PROD": true,
     "SSR": false,
-    "VITE_APP_GIT_SHA": "368c26625c743ea5c47253ab3b28a09f950def6c",
+    "VITE_APP_GIT_SHA": "6f2995fd95c5eada3041c93e655980f18436128b",
     "VITE_STORY_BUNDLE_URL": "bundle/"
   };
   const trackedConnections = /* @__PURE__ */ new Map();
@@ -83138,26 +83139,26 @@ vec4 colormap(float intensity, float opacity) {
   addDecoder([
     void 0,
     1
-  ], () => __vitePreload(() => import("./raw-Bt5mSJh3.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
-  addDecoder(5, () => __vitePreload(() => import("./lzw-DLKdc_ps.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  ], () => __vitePreload(() => import("./raw-4c5mEz76.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(5, () => __vitePreload(() => import("./lzw-D-e9bNN8.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder(6, () => {
     throw new Error("old style JPEG compression is not supported.");
   });
-  addDecoder(7, () => __vitePreload(() => import("./jpeg-C_ablnpo.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(7, () => __vitePreload(() => import("./jpeg-D6n9IyfU.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
   addDecoder([
     8,
     32946
-  ], () => __vitePreload(() => import("./deflate-BWQ6Tpkn.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(32773, () => __vitePreload(() => import("./packbits-BLDu0Dq0.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
-  addDecoder(34887, () => __vitePreload(() => import("./lerc-D_0JLQZv.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
+  ], () => __vitePreload(() => import("./deflate-FFPGFqky.js"), true ? __vite__mapDeps([0,1]) : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(32773, () => __vitePreload(() => import("./packbits-DrPvYbV6.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default));
+  addDecoder(34887, () => __vitePreload(() => import("./lerc-Ced0Z7g1.js"), true ? __vite__mapDeps([2,1]) : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(5e4, () => __vitePreload(() => import("./zstd-B3Dlrmld.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
+  addDecoder(5e4, () => __vitePreload(() => import("./zstd-CaDhEf2R.js"), true ? [] : void 0, import.meta.url).then(async (m2) => {
     await m2.zstd.init();
     return m2;
   }).then((m2) => m2.default));
-  addDecoder(50001, () => __vitePreload(() => import("./webimage-CNV_W3c6.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
+  addDecoder(50001, () => __vitePreload(() => import("./webimage-DLY-RRY2.js"), true ? [] : void 0, import.meta.url).then((m2) => m2.default), false);
   function copyNewSize(array, width, height, samplesPerPixel = 1) {
     return new (Object.getPrototypeOf(array)).constructor(width * height * samplesPerPixel);
   }
@@ -247458,7 +247459,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
         const resolved = await Promise.all(jpegLoaderEntries.map(async (entry) => {
           const folders = await foldersForGroup(entry, images, rows2, lensGroupId);
           if (!folders) return null;
-          const key2 = `${entry.imagePath}|${JSON.stringify(folders)}`;
+          const key2 = `${entry.sourceImageId}|${JSON.stringify(folders)}`;
           const lensEntry = keptRef.current.get(key2) ?? {
             ...entry,
             channelFolders: folders,
@@ -250899,8 +250900,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return new Date(t2).toISOString().replace("T", " ").slice(0, 16);
   }
   function buildStamp() {
-    const iso = "2026-12-26T19:35:06.548Z";
-    const sha = "368c26625c743ea5c47253ab3b28a09f950def6c";
+    const iso = "2026-12-29T01:11:31.420Z";
+    const sha = "6f2995fd95c5eada3041c93e655980f18436128b";
     const label2 = utcShort(iso);
     const short = sha.slice(0, 7);
     const updated = label2 ? `Updated ${label2} UTC` : "";
@@ -325454,294 +325455,6 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       }, variant === "detail" ? story.id : storyIndex)
     });
   };
-  const main = "_main_1mr4r_1";
-  const viewerInfo = "_viewerInfo_1mr4r_6";
-  const viewerInfoButton = "_viewerInfoButton_1mr4r_14";
-  const viewerInfoPanel = "_viewerInfoPanel_1mr4r_15";
-  const lensRing = "_lensRing_1mr4r_23";
-  const lensBody = "_lensBody_1mr4r_29";
-  const lensRingSvg = "_lensRingSvg_1mr4r_41";
-  const lensEdge = "_lensEdge_1mr4r_47";
-  const lensCap = "_lensCap_1mr4r_48";
-  const lensResizeCap = "_lensResizeCap_1mr4r_68";
-  const lensResizeArrow = "_lensResizeArrow_1mr4r_73";
-  const lensSpinner = "_lensSpinner_1mr4r_84";
-  const lensLabel = "_lensLabel_1mr4r_103";
-  const lensChip = "_lensChip_1mr4r_114";
-  const lensChipLabel = "_lensChipLabel_1mr4r_149";
-  const viewerInfoPanelHead = "_viewerInfoPanelHead_1mr4r_191";
-  const viewerInfoClose = "_viewerInfoClose_1mr4r_201";
-  const viewerInfoList = "_viewerInfoList_1mr4r_215";
-  const viewerInfoStamp = "_viewerInfoStamp_1mr4r_232";
-  const viewerInfoFooter = "_viewerInfoFooter_1mr4r_242";
-  const squareViewportOverlay = "_squareViewportOverlay_1mr4r_295";
-  const styles$e = {
-    main,
-    viewerInfo,
-    viewerInfoButton,
-    viewerInfoPanel,
-    lensRing,
-    lensBody,
-    lensRingSvg,
-    lensEdge,
-    lensCap,
-    lensResizeCap,
-    lensResizeArrow,
-    lensSpinner,
-    lensLabel,
-    lensChip,
-    lensChipLabel,
-    viewerInfoPanelHead,
-    viewerInfoClose,
-    viewerInfoList,
-    viewerInfoStamp,
-    viewerInfoFooter,
-    squareViewportOverlay
-  };
-  const CAP_PX = 45;
-  const CAP_GAP_PX = 3;
-  const INK_DY = "0.09em";
-  const DEG = Math.PI / 180;
-  const compass = (deg) => (deg - 90) * DEG;
-  const RESIZE_ANGLE = compass(120);
-  const chordAngle = (chord, r2) => 2 * Math.asin(Math.min(1, chord / (2 * r2)));
-  function tracks(radius) {
-    const needed = chordAngle(CAP_PX + CAP_GAP_PX, radius);
-    const resizeShort = Math.max(0, needed - 10 * DEG);
-    return {
-      opacity: {
-        start: compass(310),
-        sweep: 100 * DEG,
-        upright: 90
-      },
-      magnify: {
-        start: compass(230),
-        sweep: -(100 * DEG - resizeShort),
-        upright: -90
-      }
-    };
-  }
-  function rimCap(c2, r2, t2) {
-    const h2 = CAP_PX / 2;
-    const a2 = chordAngle(h2, r2);
-    const at = (angle2) => `${c2 + r2 * Math.cos(angle2)} ${c2 + r2 * Math.sin(angle2)}`;
-    return `M ${at(t2 - a2)} A ${h2} ${h2} 0 1 1 ${at(t2 + a2)} A ${r2} ${r2} 0 0 0 ${at(t2 - a2)} Z`;
-  }
-  function arcPosition(arc, [dx, dy]) {
-    const span = Math.abs(arc.sweep);
-    const gap2 = 2 * Math.PI - span;
-    let along = (Math.atan2(dy, dx) - arc.start) * Math.sign(arc.sweep);
-    while (along < -gap2 / 2) along += 2 * Math.PI;
-    while (along >= span + gap2 / 2) along -= 2 * Math.PI;
-    return along / span;
-  }
-  const clamp01 = (t2) => Math.min(1, Math.max(0, t2));
-  const magnificationAt = (t2) => LENS_MAGNIFICATION_MAX ** t2;
-  const magnificationPosition = (m2) => clamp01(Math.log(m2) / Math.log(LENS_MAGNIFICATION_MAX));
-  const formatMagnification = (m2) => `${m2 < 9.95 ? Math.round(m2 * 10) / 10 : Math.round(m2)}\xD7`;
-  function LensSpinner(props) {
-    const [loading2, setLoading] = reactExports.useState(false);
-    reactExports.useImperativeHandle(props.handle, () => ({
-      setLoading
-    }), []);
-    return loading2 ? jsxRuntimeExports.jsx("output", {
-      className: styles$e.lensSpinner,
-      style: {
-        left: props.at,
-        top: props.at
-      },
-      "aria-label": "Loading the lens",
-      children: jsxRuntimeExports.jsx("div", {
-        className: minervaTheme.spinnerMd,
-        "aria-hidden": "true"
-      })
-    }) : null;
-  }
-  function LensRing(props) {
-    const { centre, radius } = props;
-    const rootRef = reactExports.useRef(null);
-    const drag = reactExports.useRef(null);
-    const half = radius + CAP_PX;
-    const arcs = tracks(radius);
-    const sliders = {
-      opacity: {
-        arc: arcs.opacity,
-        t: props.opacity
-      },
-      magnify: {
-        arc: arcs.magnify,
-        t: magnificationPosition(props.magnification)
-      }
-    };
-    const offset = (event) => {
-      var _a2;
-      const box2 = (_a2 = rootRef.current) == null ? void 0 : _a2.getBoundingClientRect();
-      return box2 ? [
-        event.clientX - box2.left - half,
-        event.clientY - box2.top - half
-      ] : null;
-    };
-    const start = (kind) => (event) => {
-      const p2 = event.button === 0 && offset(event);
-      if (!p2) return;
-      event.preventDefault();
-      try {
-        event.currentTarget.setPointerCapture(event.pointerId);
-      } catch {
-      }
-      let dx = p2[0];
-      if (kind === "resize") dx = Math.hypot(p2[0], p2[1]) - radius;
-      else if (kind !== "move") {
-        dx = arcPosition(sliders[kind].arc, p2) - sliders[kind].t;
-      }
-      drag.current = {
-        id: event.pointerId,
-        kind,
-        dx,
-        dy: p2[1]
-      };
-    };
-    const dragMove = reactExports.useRef(() => {
-    });
-    const dragEnd = reactExports.useRef(() => {
-    });
-    dragEnd.current = (event) => {
-      const d2 = drag.current;
-      if (!d2 || event && event.pointerId !== d2.id) return;
-      drag.current = null;
-      if (d2.kind === "resize" || d2.kind === "magnify") props.onRelease();
-    };
-    dragMove.current = (event) => {
-      const d2 = drag.current;
-      if (!d2 || event.pointerId !== d2.id) return;
-      if (event.pointerType === "mouse" && (event.buttons & 1) === 0) {
-        dragEnd.current(event);
-        return;
-      }
-      const p2 = offset(event);
-      if (!p2) return;
-      if (d2.kind === "move") {
-        props.onMove([
-          centre[0] + p2[0] - d2.dx,
-          centre[1] + p2[1] - d2.dy
-        ]);
-      } else if (d2.kind === "resize") {
-        const next2 = Math.hypot(p2[0], p2[1]) - d2.dx;
-        props.onResize(Math.min(LENS_RADIUS_MAX_PX, Math.max(LENS_RADIUS_MIN_PX, next2)));
-      } else {
-        const t2 = clamp01(arcPosition(sliders[d2.kind].arc, p2) - d2.dx);
-        if (d2.kind === "opacity") props.onOpacity(t2);
-        else props.onMagnify(magnificationAt(t2));
-      }
-    };
-    reactExports.useEffect(() => {
-      const move = (event) => dragMove.current(event);
-      const end = (event) => dragEnd.current(event);
-      const blur = () => dragEnd.current();
-      window.addEventListener("pointermove", move);
-      window.addEventListener("pointerup", end);
-      window.addEventListener("pointercancel", end);
-      window.addEventListener("blur", blur);
-      return () => {
-        window.removeEventListener("pointermove", move);
-        window.removeEventListener("pointerup", end);
-        window.removeEventListener("pointercancel", end);
-        window.removeEventListener("blur", blur);
-      };
-    }, []);
-    const inCap = radius + 2 * CAP_PX / (3 * Math.PI);
-    const onCap = (angle2) => ({
-      x: half + inCap * Math.cos(angle2),
-      y: half + inCap * Math.sin(angle2)
-    });
-    const sliderCap = (kind, label2, title7) => {
-      const { arc, t: t2 } = sliders[kind];
-      const angle2 = arc.start + arc.sweep * t2;
-      const { x: x2, y: y2 } = onCap(angle2);
-      const tilt = angle2 * 180 / Math.PI + arc.upright;
-      return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
-        children: [
-          jsxRuntimeExports.jsx("path", {
-            className: styles$e.lensCap,
-            d: rimCap(half, radius, angle2),
-            onPointerDown: start(kind),
-            children: jsxRuntimeExports.jsx("title", {
-              children: title7
-            })
-          }),
-          jsxRuntimeExports.jsx("text", {
-            className: styles$e.lensLabel,
-            x: x2,
-            y: y2,
-            dy: INK_DY,
-            transform: `rotate(${tilt} ${x2} ${y2})`,
-            children: label2
-          })
-        ]
-      });
-    };
-    const percent = Math.round(props.opacity * 100);
-    const times = formatMagnification(props.magnification);
-    const grip = onCap(RESIZE_ANGLE);
-    return jsxRuntimeExports.jsxs("div", {
-      ref: rootRef,
-      className: styles$e.lensRing,
-      style: {
-        left: centre[0] - half,
-        top: centre[1] - half,
-        width: half * 2,
-        height: half * 2
-      },
-      onWheel: props.onWheel,
-      children: [
-        jsxRuntimeExports.jsx("div", {
-          className: styles$e.lensBody,
-          style: {
-            left: CAP_PX,
-            top: CAP_PX,
-            width: radius * 2,
-            height: radius * 2
-          },
-          onPointerDown: start("move")
-        }),
-        jsxRuntimeExports.jsx(LensSpinner, {
-          handle: props.spinner,
-          at: half
-        }),
-        jsxRuntimeExports.jsxs("svg", {
-          className: styles$e.lensRingSvg,
-          width: half * 2,
-          height: half * 2,
-          children: [
-            jsxRuntimeExports.jsx("title", {
-              children: "Lens"
-            }),
-            jsxRuntimeExports.jsx("circle", {
-              className: styles$e.lensEdge,
-              cx: half,
-              cy: half,
-              r: radius
-            }),
-            jsxRuntimeExports.jsx("path", {
-              className: `${styles$e.lensCap} ${styles$e.lensResizeCap}`,
-              d: rimCap(half, radius, RESIZE_ANGLE),
-              onPointerDown: start("resize"),
-              children: jsxRuntimeExports.jsx("title", {
-                children: "Resize lens"
-              })
-            }),
-            jsxRuntimeExports.jsx("path", {
-              className: styles$e.lensResizeArrow,
-              transform: `translate(${grip.x} ${grip.y}) rotate(45)`,
-              d: "M -6 0 H 6 M -3 -3 L -6 0 L -3 3 M 3 -3 L 6 0 L 3 3"
-            }),
-            sliderCap("opacity", `${percent}%`, `Lens opacity ${percent}%`),
-            sliderCap("magnify", times, `Magnification ${times}`)
-          ]
-        })
-      ]
-    });
-  }
   function LensSlider(props) {
     const id2 = reactExports.useId();
     const [draft, setDraft] = reactExports.useState(null);
@@ -326725,7 +326438,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   const previewNav = "_previewNav_2do94_109";
   const previewNavParked = "_previewNavParked_2do94_123";
   const viewerRegion = "_viewerRegion_2do94_127";
-  const styles$d = {
+  const styles$e = {
     sidebarHost,
     sidebarHostCollapsed,
     panelOuter,
@@ -326794,14 +326507,14 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       children: jsxRuntimeExports.jsx(SidebarStripSlotProvider, {
         children: jsxRuntimeExports.jsx("div", {
           className: [
-            styles$d.sidebarHost,
-            expanded ? null : styles$d.sidebarHostCollapsed
+            styles$e.sidebarHost,
+            expanded ? null : styles$e.sidebarHostCollapsed
           ].filter(Boolean).join(" "),
           children: jsxRuntimeExports.jsxs("div", {
-            className: styles$d.panelOuter,
+            className: styles$e.panelOuter,
             children: [
               jsxRuntimeExports.jsxs("div", {
-                className: `${styles$d.tabRow} ${minervaTheme.strip}`,
+                className: `${styles$e.tabRow} ${minervaTheme.strip}`,
                 children: [
                   jsxRuntimeExports.jsx(TabBar, {
                     tabs: TAB_ITEMS,
@@ -326810,16 +326523,16 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
                     "aria-label": "Author panels"
                   }),
                   jsxRuntimeExports.jsx(SidebarStripSlot, {
-                    className: styles$d.stripActions
+                    className: styles$e.stripActions
                   })
                 ]
               }),
               jsxRuntimeExports.jsxs("div", {
-                className: styles$d.panelContent,
+                className: styles$e.panelContent,
                 role: "tabpanel",
                 children: [
                   jsxRuntimeExports.jsx("div", {
-                    className: styles$d.imagesMount,
+                    className: styles$e.imagesMount,
                     hidden: activeTab !== "images",
                     children: props.imagesPanel
                   }),
@@ -326836,8 +326549,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const { collapsed, children, className: className2 } = props;
     return jsxRuntimeExports.jsx("div", {
       className: [
-        styles$d.viewport,
-        collapsed ? styles$d.viewportCollapsed : null,
+        styles$e.viewport,
+        collapsed ? styles$e.viewportCollapsed : null,
         className2
       ].filter(Boolean).join(" "),
       children
@@ -326846,7 +326559,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   function AuthorViewerRegion(props) {
     return jsxRuntimeExports.jsx("div", {
       className: [
-        styles$d.viewerRegion,
+        styles$e.viewerRegion,
         props.className
       ].filter(Boolean).join(" "),
       children: props.children
@@ -326858,10 +326571,10 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const previewing = hasPreview && !props.previewNavHidden;
     return jsxRuntimeExports.jsxs(AuthorViewport, {
       collapsed: !expanded,
-      className: previewing ? styles$d.viewportPreview : void 0,
+      className: previewing ? styles$e.viewportPreview : void 0,
       children: [
         hasPreview ? jsxRuntimeExports.jsx("div", {
-          className: previewing ? styles$d.previewNav : styles$d.previewNavParked,
+          className: previewing ? styles$e.previewNav : styles$e.previewNavParked,
           children: props.previewNav
         }) : null,
         previewing ? null : jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
@@ -326874,8 +326587,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
             }),
             jsxRuntimeExports.jsx(PanelIconButton, {
               className: [
-                styles$d.expandControl,
-                expanded ? styles$d.expandControlExpanded : null
+                styles$e.expandControl,
+                expanded ? styles$e.expandControlExpanded : null
               ].filter(Boolean).join(" "),
               title: expanded ? "Collapse panel" : "Expand panel",
               "aria-label": expanded ? "Collapse panel" : "Expand panel",
@@ -330359,7 +330072,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     return copy2;
   }
   function WorkerWrapper$1(options) {
-    return new Worker("" + new URL("jpegExport.worker-Ab1qAtMi.js", import.meta.url).href, {
+    return new Worker("" + new URL("jpegExport.worker-oMeThUTT.js", import.meta.url).href, {
       type: "module",
       name: options == null ? void 0 : options.name
     });
@@ -331019,7 +330732,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   const etaLine = "_etaLine_1fvem_60";
   const exportMessage = "_exportMessage_1fvem_67";
   const confirmActions = "_confirmActions_1fvem_75";
-  const styles$c = {
+  const styles$d = {
     imageExporter,
     exportStatus,
     dismissButton,
@@ -331606,7 +331319,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     }
     const clampedRatio = Math.min(1, Math.max(0, ratio));
     const skippedNote = done && skippedTables.length > 0 ? jsxRuntimeExports.jsxs("div", {
-      className: styles$c.exportMessage,
+      className: styles$d.exportMessage,
       children: [
         "Some feature tables weren't loaded and were left out:",
         " ",
@@ -331615,12 +331328,12 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       ]
     }) : null;
     return jsxRuntimeExports.jsx("div", {
-      className: styles$c.imageExporter,
+      className: styles$d.imageExporter,
       children: exportError ? jsxRuntimeExports.jsxs("div", {
-        className: styles$c.exportStatus,
+        className: styles$d.exportStatus,
         children: [
           jsxRuntimeExports.jsxs("div", {
-            className: styles$c.exportMessage,
+            className: styles$d.exportMessage,
             children: [
               "Couldn't export. ",
               exportError
@@ -331628,45 +331341,45 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
           }),
           jsxRuntimeExports.jsx("button", {
             type: "button",
-            className: styles$c.dismissButton,
+            className: styles$d.dismissButton,
             onClick: stopExport,
             children: "Dismiss"
           })
         ]
       }) : mode === "remote-url" ? jsxRuntimeExports.jsxs("div", {
-        className: styles$c.exportStatus,
+        className: styles$d.exportStatus,
         children: [
           jsxRuntimeExports.jsx("div", {
-            className: styles$c.exportMessage,
+            className: styles$d.exportMessage,
             children: done ? "Story saved." : "Saving story\u2026"
           }),
           skippedNote,
           done ? jsxRuntimeExports.jsx("button", {
             type: "button",
-            className: styles$c.dismissButton,
+            className: styles$d.dismissButton,
             onClick: stopExport,
             children: "Dismiss"
           }) : null
         ]
       }) : !exportArmed ? jsxRuntimeExports.jsxs("div", {
-        className: styles$c.exportStatus,
+        className: styles$d.exportStatus,
         children: [
           jsxRuntimeExports.jsx("div", {
-            className: styles$c.exportMessage,
+            className: styles$d.exportMessage,
             children: "Export images"
           }),
           jsxRuntimeExports.jsxs("div", {
-            className: styles$c.confirmActions,
+            className: styles$d.confirmActions,
             children: [
               jsxRuntimeExports.jsx("button", {
                 type: "button",
-                className: styles$c.dismissButton,
+                className: styles$d.dismissButton,
                 onClick: armExport,
                 children: "Start export"
               }),
               canUpdateDocumentOnly ? jsxRuntimeExports.jsx("button", {
                 type: "button",
-                className: styles$c.dismissButton,
+                className: styles$d.dismissButton,
                 onClick: () => {
                   var _a2;
                   void ((_a2 = props.onDocumentOnlyUpdate) == null ? void 0 : _a2.call(props).catch((e2) => {
@@ -331678,7 +331391,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
               }) : null,
               jsxRuntimeExports.jsx("button", {
                 type: "button",
-                className: styles$c.dismissButton,
+                className: styles$d.dismissButton,
                 onClick: stopExport,
                 children: "Cancel"
               })
@@ -331686,12 +331399,12 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
           })
         ]
       }) : jsxRuntimeExports.jsxs("div", {
-        className: styles$c.exportStatus,
+        className: styles$d.exportStatus,
         children: [
           jsxRuntimeExports.jsxs("div", {
             className: [
-              styles$c.progressBar,
-              done ? styles$c.progressBarDone : null
+              styles$d.progressBar,
+              done ? styles$d.progressBarDone : null
             ].filter(Boolean).join(" "),
             style: {
               "--progress-ratio": clampedRatio
@@ -331710,13 +331423,13 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
             ]
           }),
           etaLabel ? jsxRuntimeExports.jsx("div", {
-            className: styles$c.etaLine,
+            className: styles$d.etaLine,
             children: etaLabel
           }) : null,
           skippedNote,
           done ? jsxRuntimeExports.jsx("button", {
             type: "button",
-            className: styles$c.dismissButton,
+            className: styles$d.dismissButton,
             onClick: stopExport,
             children: "Dismiss"
           }) : null
@@ -331812,13 +331525,13 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   }));
   const badge = "_badge_7794a_1";
   const logo = "_logo_7794a_23";
-  const styles$b = {
+  const styles$c = {
     badge,
     logo
   };
   function MadeWithMinerva() {
     return jsxRuntimeExports.jsxs("a", {
-      className: styles$b.badge,
+      className: styles$c.badge,
       href: "https://minerva.im",
       target: "_blank",
       rel: "noopener noreferrer",
@@ -331828,7 +331541,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
           children: "Made with"
         }),
         jsxRuntimeExports.jsx(SvgMinervaLogo, {
-          className: styles$b.logo,
+          className: styles$c.logo,
           "aria-hidden": true
         })
       ]
@@ -332036,7 +331749,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   const nextLink = "_nextLink_1uqhi_329";
   const tocWrapper = "_tocWrapper_1uqhi_373";
   const channelName = "_channelName_1uqhi_382";
-  const styles$a = {
+  const styles$b = {
     presentation,
     frame: frame$1,
     previewRibbon,
@@ -332068,7 +331781,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   }
   function PresentationFrame(props) {
     return jsxRuntimeExports.jsx("div", {
-      className: props.active ? `${styles$a.frame} ${styles$a.presentation} minerva-seal` : styles$a.frame,
+      className: props.active ? `${styles$b.frame} ${styles$b.presentation} minerva-seal` : styles$b.frame,
       children: props.children
     });
   }
@@ -332077,7 +331790,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const ribbonDocTitle = documentTitle.trim() || UNTITLED_STORY;
     const flushTitle = !props.exitPlaybackPreview;
     return jsxRuntimeExports.jsxs("div", {
-      className: `${minervaTheme.bar} ${styles$a.previewRibbon}`,
+      className: `${minervaTheme.bar} ${styles$b.previewRibbon}`,
       children: [
         props.exitPlaybackPreview ? jsxRuntimeExports.jsxs(PanelActionButton, {
           type: "button",
@@ -332086,7 +331799,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
           "aria-label": "Back to editing",
           children: [
             jsxRuntimeExports.jsx(SvgChevronDown, {
-              className: styles$a.previewRibbonChevron,
+              className: styles$b.previewRibbonChevron,
               "aria-hidden": true
             }),
             jsxRuntimeExports.jsx("span", {
@@ -332098,8 +331811,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
           title: ribbonDocTitle,
           className: [
             minervaTheme.title,
-            styles$a.previewRibbonDocumentTitle,
-            flushTitle ? styles$a.previewRibbonDocumentTitleFlush : null
+            styles$b.previewRibbonDocumentTitle,
+            flushTitle ? styles$b.previewRibbonDocumentTitleFlush : null
           ].filter(Boolean).join(" "),
           children: [
             jsxRuntimeExports.jsx(StorySpines, {}),
@@ -332107,7 +331820,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
           ]
         }),
         props.exitPlaybackPreview ? jsxRuntimeExports.jsx("span", {
-          className: styles$a.previewRibbonPreviewBadge,
+          className: styles$b.previewRibbonPreviewBadge,
           children: "Story preview"
         }) : null
       ]
@@ -332244,7 +331957,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const iconPx = 16;
     const toc_button = jsxRuntimeExports.jsx("button", {
       type: "button",
-      className: styles$a.tocButton,
+      className: styles$b.tocButton,
       title: "Table of contents",
       onMouseDown: (e2) => {
         e2.preventDefault();
@@ -332292,8 +332005,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       return jsxRuntimeExports.jsx("button", {
         type: "button",
         className: [
-          styles$a.navLeft,
-          props2.active ? null : styles$a.navInactive
+          styles$b.navLeft,
+          props2.active ? null : styles$b.navInactive
         ].filter(Boolean).join(" "),
         title: "Previous waypoint",
         onMouseDown: handleMouseDown,
@@ -332304,7 +332017,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       });
     };
     const count2 = jsxRuntimeExports.jsxs("div", {
-      className: styles$a.count,
+      className: styles$b.count,
       children: [
         jsxRuntimeExports.jsx("div", {
           title: "Current waypoint",
@@ -332327,8 +332040,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       return jsxRuntimeExports.jsx("button", {
         type: "button",
         className: [
-          styles$a.navRight,
-          props2.active ? null : styles$a.navInactive
+          styles$b.navRight,
+          props2.active ? null : styles$b.navInactive
         ].filter(Boolean).join(" "),
         title: "Next waypoint",
         onMouseDown: handleMouseDown,
@@ -332339,7 +332052,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       });
     };
     const story_next = jsxRuntimeExports.jsx("p", {
-      className: styles$a.nextLink,
+      className: styles$b.nextLink,
       onMouseDown: (e2) => {
         e2.preventDefault();
         storyRight();
@@ -332349,10 +332062,10 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const TableOfContents = (props2) => {
       const { waypoints: tocWaypoints } = props2;
       return jsxRuntimeExports.jsxs("div", {
-        className: styles$a.tocWrapper,
+        className: styles$b.tocWrapper,
         children: [
           jsxRuntimeExports.jsx("h2", {
-            className: styles$a.heading,
+            className: styles$b.heading,
             children: "Table of contents"
           }),
           jsxRuntimeExports.jsx("ol", {
@@ -332422,16 +332135,16 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     if (hideNavPane) return null;
     return jsxRuntimeExports.jsxs("div", {
       className: [
-        styles$a.navPane,
-        navStoryName ? styles$a.navPaneHasStoryName : null
+        styles$b.navPane,
+        navStoryName ? styles$b.navPaneHasStoryName : null
       ].filter(Boolean).join(" "),
       children: [
         navStoryName ? jsxRuntimeExports.jsx("div", {
-          className: styles$a.storyTitle,
+          className: styles$b.storyTitle,
           children: navStoryName
         }) : null,
         jsxRuntimeExports.jsxs("div", {
-          className: styles$a.toolbar,
+          className: styles$b.toolbar,
           children: [
             toc_button,
             jsxRuntimeExports.jsx(StoryLeft, {
@@ -332445,10 +332158,10 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
         }),
         jsxRuntimeExports.jsxs("div", {
           ref: contentPaneRef,
-          className: styles$a.contentWrap,
+          className: styles$b.contentWrap,
           children: [
             jsxRuntimeExports.jsx("h2", {
-              className: styles$a.heading,
+              className: styles$b.heading,
               children: story_title
             }),
             jsxRuntimeExports.jsx(Markdown, {
@@ -332457,7 +332170,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
                   const text2 = String(children);
                   const color2 = channelColors.get(text2);
                   return color2 ? jsxRuntimeExports.jsx("span", {
-                    className: styles$a.channelName,
+                    className: styles$b.channelName,
                     style: {
                       "--channel-color": color2
                     },
@@ -332473,7 +332186,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
               waypoints
             }),
             jsxRuntimeExports.jsx("div", {
-              className: styles$a.inlineNext,
+              className: styles$b.inlineNext,
               children: last_story ? jsxRuntimeExports.jsx("p", {
                 children: "End"
               }) : jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
@@ -332499,7 +332212,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   const groupAltRow = "_groupAltRow_8953e_63";
   const ellipsis = "_ellipsis_8953e_81";
   const triggerLabel = "_triggerLabel_8953e_87";
-  const styles$9 = {
+  const styles$a = {
     wrapRows,
     activeHeader,
     activeGroupTrigger,
@@ -332514,7 +332227,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const showOnlyChannelGroup = useAppStore((s2) => s2.showOnlyChannelGroup);
     return jsxRuntimeExports.jsx("button", {
       type: "button",
-      className: `${minervaTheme.focusRing} ${styles$9.groupAltRow}`,
+      className: `${minervaTheme.focusRing} ${styles$a.groupAltRow}`,
       onClick: () => showOnlyChannelGroup(group2.id),
       children: group2.name
     });
@@ -332538,12 +332251,12 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const activeGroupName = (activeGroup == null ? void 0 : activeGroup.name) || "No group";
     if (channelGroups.length <= 1) {
       return jsxRuntimeExports.jsx("div", {
-        className: styles$9.wrapRows,
+        className: styles$a.wrapRows,
         children: jsxRuntimeExports.jsx("div", {
-          className: styles$9.activeHeader,
+          className: styles$a.activeHeader,
           title: activeGroupName,
           children: jsxRuntimeExports.jsx("span", {
-            className: styles$9.ellipsis,
+            className: styles$a.ellipsis,
             children: activeGroupName
           })
         })
@@ -332551,29 +332264,29 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     }
     const otherGroups = expanded ? docChannelGroups.filter((g2) => g2.id !== (activeGroup == null ? void 0 : activeGroup.id)) : [];
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$9.wrapRows,
+      className: styles$a.wrapRows,
       children: [
         jsxRuntimeExports.jsxs("button", {
           type: "button",
-          className: `${minervaTheme.focusRing} ${styles$9.activeGroupTrigger}`,
+          className: `${minervaTheme.focusRing} ${styles$a.activeGroupTrigger}`,
           "aria-expanded": expanded,
           onClick: () => setExpanded(!expanded),
           children: [
             jsxRuntimeExports.jsx("span", {
-              className: styles$9.chevronWrap,
+              className: styles$a.chevronWrap,
               "aria-hidden": true,
               children: jsxRuntimeExports.jsx(ChevronIcon, {
                 direction: expanded ? "up" : "down"
               })
             }),
             jsxRuntimeExports.jsx("span", {
-              className: styles$9.triggerLabel,
+              className: styles$a.triggerLabel,
               children: activeGroupName
             })
           ]
         }),
         otherGroups.length > 0 ? jsxRuntimeExports.jsx("div", {
-          className: styles$9.alternateList,
+          className: styles$a.alternateList,
           children: otherGroups.map((group2) => jsxRuntimeExports.jsx(GroupRow, {
             group: group2
           }, group2.id))
@@ -332583,7 +332296,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   };
   const clickable = "_clickable_hg67w_9";
   const wrapColumn = "_wrapColumn_hg67w_13";
-  const styles$8 = {
+  const styles$9 = {
     "static": "_static_hg67w_1",
     clickable,
     wrapColumn
@@ -332591,7 +332304,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   const IconButton = (props) => {
     const { onClick, children, "aria-label": ariaLabel } = props;
     return jsxRuntimeExports.jsx(PanelIconButton, {
-      className: onClick ? styles$8.clickable : styles$8.static,
+      className: onClick ? styles$9.clickable : styles$9.static,
       onClick,
       "aria-label": ariaLabel,
       children
@@ -332605,7 +332318,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   const PopUpdate = (props) => {
     const { onPop, children } = props;
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$8.wrapColumn,
+      className: styles$9.wrapColumn,
       children: [
         jsxRuntimeExports.jsx(IconButton, {
           onClick: onPop,
@@ -332618,7 +332331,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   };
   const fieldWrap = "_fieldWrap_1y8s3_1";
   const input$1 = "_input_1y8s3_8";
-  const styles$7 = {
+  const styles$8 = {
     fieldWrap,
     input: input$1
   };
@@ -332642,14 +332355,14 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     };
     const El = React$2.Fragment;
     const content2 = editable ? jsxRuntimeExports.jsx("input", {
-      className: styles$7.input,
+      className: styles$8.input,
       ...inputProps,
       title: text2
     }) : jsxRuntimeExports.jsx(El, {
       children: text2
     });
     return jsxRuntimeExports.jsx("div", {
-      className: styles$7.fieldWrap,
+      className: styles$8.fieldWrap,
       children: content2
     });
   };
@@ -332685,7 +332398,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   const nameSlot = "_nameSlot_uc0r6_145";
   const sectionLabelStatic = "_sectionLabelStatic_uc0r6_182";
   const channelsCollapsed = "_channelsCollapsed_uc0r6_186";
-  const styles$6 = {
+  const styles$7 = {
     channelsSection,
     channelsSectionHeader,
     sectionLabel,
@@ -332794,7 +332507,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     };
     const swatchLabel = colorPending ? `Optimizing color of ${channelName2}\u2026` : `Change color of ${channelName2}`;
     const coreUI = jsxRuntimeExports.jsxs("div", {
-      className: styles$6.rowClickArea,
+      className: styles$7.rowClickArea,
       style: {
         opacity: rowVisible ? 1 : 0.55
       },
@@ -332802,7 +332515,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
         channel.mask ? null : jsxRuntimeExports.jsx("button", {
           type: "button",
           className: [
-            styles$6.swatchButton,
+            styles$7.swatchButton,
             colorPending ? minervaTheme.busyOverlay : null
           ].filter(Boolean).join(" "),
           onClick: onColorClick,
@@ -332811,8 +332524,8 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
           "aria-busy": colorPending || void 0,
           children: jsxRuntimeExports.jsx("div", {
             className: [
-              styles$6.swatch,
-              channel.color && rowVisible ? styles$6.swatchFilled : null
+              styles$7.swatch,
+              channel.color && rowVisible ? styles$7.swatchFilled : null
             ].filter(Boolean).join(" "),
             style: {
               "--swatch-color": channel.color ? `#${channel.color}` : "#fff"
@@ -332821,12 +332534,12 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
         }),
         jsxRuntimeExports.jsx("button", {
           type: "button",
-          className: styles$6.nameButton,
+          className: styles$7.nameButton,
           onClick: () => props.toggleChannel(channel),
           title: rowVisible ? `Hide ${channelName2}` : `Show ${channelName2}`,
           "aria-label": rowVisible ? `Hide ${channelName2}` : `Show ${channelName2}`,
           children: jsxRuntimeExports.jsx("span", {
-            className: styles$6.nameSlot,
+            className: styles$7.nameSlot,
             children: jsxRuntimeExports.jsx(EditableText, {
               ...statusProps,
               children: channelName2
@@ -332859,7 +332572,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       }
     });
     return jsxRuntimeExports.jsx("div", {
-      className: styles$6.legendRowWrap,
+      className: styles$7.legendRowWrap,
       children: extraUI
     });
   };
@@ -332920,16 +332633,16 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     };
     if (sections.length === 0) {
       return jsxRuntimeExports.jsx("div", {
-        className: styles$6.channelsSection,
+        className: styles$7.channelsSection,
         children: jsxRuntimeExports.jsxs("div", {
-          className: styles$6.channelsSectionHeader,
+          className: styles$7.channelsSectionHeader,
           children: [
             jsxRuntimeExports.jsx("div", {
-              className: styles$6.sectionLabel,
+              className: styles$7.sectionLabel,
               children: "Channels"
             }),
             jsxRuntimeExports.jsx("div", {
-              className: styles$6.toolbarSlot,
+              className: styles$7.toolbarSlot,
               children: addChannelUI
             })
           ]
@@ -332939,16 +332652,16 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     let rowIdx = 0;
     return jsxRuntimeExports.jsxs("div", {
       className: [
-        styles$6.channelsSection,
-        legendOpen ? null : styles$6.channelsCollapsed
+        styles$7.channelsSection,
+        legendOpen ? null : styles$7.channelsCollapsed
       ].filter(Boolean).join(" "),
       children: [
         jsxRuntimeExports.jsxs("div", {
-          className: styles$6.channelsSectionHeader,
+          className: styles$7.channelsSectionHeader,
           children: [
             jsxRuntimeExports.jsxs("button", {
               type: "button",
-              className: `${minervaTheme.focusRing} ${styles$6.collapseToggle}`,
+              className: `${minervaTheme.focusRing} ${styles$7.collapseToggle}`,
               "aria-expanded": legendOpen,
               onClick: () => {
                 if (legendOpen) closeColorPicker();
@@ -332959,37 +332672,37 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
                   direction: legendOpen ? "up" : "down"
                 }),
                 jsxRuntimeExports.jsx("span", {
-                  className: styles$6.sectionLabel,
+                  className: styles$7.sectionLabel,
                   children: "Channels"
                 })
               ]
             }),
             jsxRuntimeExports.jsx("div", {
-              className: `${styles$6.sectionLabel} ${styles$6.sectionLabelStatic}`,
+              className: `${styles$7.sectionLabel} ${styles$7.sectionLabelStatic}`,
               children: "Channels"
             }),
             jsxRuntimeExports.jsx("div", {
-              className: styles$6.toolbarSlot,
+              className: styles$7.toolbarSlot,
               children: addChannelUI
             })
           ]
         }),
         jsxRuntimeExports.jsx("div", {
-          className: styles$6.legendBody,
+          className: styles$7.legendBody,
           children: sections.map((section) => jsxRuntimeExports.jsxs("div", {
-            className: styles$6.imageSection,
+            className: styles$7.imageSection,
             children: [
               jsxRuntimeExports.jsx("div", {
-                className: styles$6.imageSectionLabel,
+                className: styles$7.imageSectionLabel,
                 title: section.label,
                 children: section.label
               }),
               jsxRuntimeExports.jsx("div", {
-                className: styles$6.channelList,
+                className: styles$7.channelList,
                 children: section.entries.map((entry, entryIdx) => {
                   if (entry.type === "divider") {
                     return jsxRuntimeExports.jsx("div", {
-                      className: styles$6.legendDivider
+                      className: styles$7.legendDivider
                     }, `div-${section.imageId}-${entryIdx}`);
                   }
                   const c2 = entry.channel;
@@ -333055,43 +332768,43 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const more2 = section.rows.length - CLASS_LEGEND_ROWS;
     const rows2 = expanded || more2 <= 0 ? section.rows : section.rows.slice(0, CLASS_LEGEND_ROWS);
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$6.imageSection,
+      className: styles$7.imageSection,
       children: [
         jsxRuntimeExports.jsx("div", {
-          className: styles$6.imageSectionLabel,
+          className: styles$7.imageSectionLabel,
           title: section.label,
           children: section.label
         }),
         jsxRuntimeExports.jsxs("div", {
-          className: styles$6.channelList,
+          className: styles$7.channelList,
           children: [
             rows2.map((row2) => {
               const label2 = row2.name.trim() ? row2.name : "Unnamed";
               return jsxRuntimeExports.jsx("div", {
-                className: styles$6.legendRowWrap,
+                className: styles$7.legendRowWrap,
                 children: jsxRuntimeExports.jsx("div", {
-                  className: styles$6.rowClickArea,
+                  className: styles$7.rowClickArea,
                   style: {
                     opacity: row2.hidden ? 0.55 : 1
                   },
                   children: jsxRuntimeExports.jsxs("button", {
                     type: "button",
-                    className: `${minervaTheme.focusRing} ${styles$6.nameButton}`,
+                    className: `${minervaTheme.focusRing} ${styles$7.nameButton}`,
                     onClick: () => onToggle(section.channelId, row2.name),
                     title: row2.hidden ? `Show ${label2}` : `Hide ${label2}`,
                     "aria-pressed": !row2.hidden,
                     children: [
                       section.showSwatches ? jsxRuntimeExports.jsx("div", {
                         className: [
-                          styles$6.swatch,
-                          row2.hidden ? null : styles$6.swatchFilled
+                          styles$7.swatch,
+                          row2.hidden ? null : styles$7.swatchFilled
                         ].filter(Boolean).join(" "),
                         style: {
                           "--swatch-color": `#${row2.color}`
                         }
                       }) : null,
                       jsxRuntimeExports.jsx("span", {
-                        className: styles$6.nameSlot,
+                        className: styles$7.nameSlot,
                         children: label2
                       })
                     ]
@@ -333100,13 +332813,13 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
               }, row2.name);
             }),
             more2 > 0 && !expanded ? jsxRuntimeExports.jsx("div", {
-              className: styles$6.legendRowWrap,
+              className: styles$7.legendRowWrap,
               children: jsxRuntimeExports.jsx("button", {
                 type: "button",
-                className: `${minervaTheme.focusRing} ${styles$6.nameButton}`,
+                className: `${minervaTheme.focusRing} ${styles$7.nameButton}`,
                 onClick: () => setExpanded(true),
                 children: jsxRuntimeExports.jsxs("span", {
-                  className: styles$6.nameSlot,
+                  className: styles$7.nameSlot,
                   children: [
                     "+",
                     more2,
@@ -333123,17 +332836,17 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   const ClassLegend = ({ sections, onToggle }) => {
     if (sections.length === 0) return null;
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$6.channelsSection,
+      className: styles$7.channelsSection,
       children: [
         jsxRuntimeExports.jsx("div", {
-          className: styles$6.channelsSectionHeader,
+          className: styles$7.channelsSectionHeader,
           children: jsxRuntimeExports.jsx("div", {
-            className: styles$6.sectionLabel,
+            className: styles$7.sectionLabel,
             children: "Classes"
           })
         }),
         jsxRuntimeExports.jsx("div", {
-          className: styles$6.legendBody,
+          className: styles$7.legendBody,
           children: sections.map((section) => jsxRuntimeExports.jsx(ClassLegendList, {
             section,
             onToggle
@@ -333148,7 +332861,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   const wrapContent = "_wrapContent_dawfc_25";
   const wrapCore = "_wrapCore_dawfc_33";
   const overlaySectionLabel = "_overlaySectionLabel_dawfc_52";
-  const styles$5 = {
+  const styles$6 = {
     textWrap,
     core,
     hide,
@@ -333381,13 +333094,13 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       });
     };
     const hideClass = [
-      hide2 ? styles$5.hide : "",
-      styles$5.core
+      hide2 ? styles$6.hide : "",
+      styles$6.core
     ].join(" ");
     const allGroups = docChannelGroups.length > 0 ? jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
       children: [
         jsxRuntimeExports.jsx("div", {
-          className: styles$5.overlaySectionLabel,
+          className: styles$6.overlaySectionLabel,
           children: "Channel groups"
         }),
         jsxRuntimeExports.jsx(ChannelGroups, {
@@ -333401,9 +333114,9 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
     const channelMenu = jsxRuntimeExports.jsx("div", {
       className: hideClass,
       children: jsxRuntimeExports.jsx("div", {
-        className: styles$5.wrapContent,
+        className: styles$6.wrapContent,
         children: jsxRuntimeExports.jsxs("div", {
-          className: styles$5.wrapCore,
+          className: styles$6.wrapCore,
           children: [
             allGroups,
             jsxRuntimeExports.jsx(ChannelLegend, {
@@ -333422,7 +333135,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       })
     });
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$5.textWrap,
+      className: styles$6.textWrap,
       children: [
         props.children,
         hidden ? "" : channelMenu
@@ -333438,7 +333151,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   const folderPromptBody = "_folderPromptBody_1vo0y_72";
   const folderPromptActions = "_folderPromptActions_1vo0y_79";
   const folderPromptPrimary = "_folderPromptPrimary_1vo0y_105";
-  const styles$4 = {
+  const styles$5 = {
     modeViewport,
     authorViewport,
     authorViewportHidden,
@@ -333465,13 +333178,13 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       onDocumentOnlyUpdate: props.onDocumentOnlyUpdate
     };
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$4.modeViewport,
+      className: styles$5.modeViewport,
       "data-mode": presenting ? "presenting" : exporting ? "exporting" : folderPrompt2 || sourcePrompt ? "export-dest" : "author",
       children: [
         jsxRuntimeExports.jsx("div", {
           className: [
-            styles$4.authorViewport,
-            overlayOpen ? styles$4.authorViewportHidden : null
+            styles$5.authorViewport,
+            overlayOpen ? styles$5.authorViewportHidden : null
           ].filter(Boolean).join(" "),
           children: jsxRuntimeExports.jsxs(PresentationFrame, {
             active: presenting,
@@ -333501,26 +333214,26 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
           })
         }),
         sourcePrompt ? jsxRuntimeExports.jsx("div", {
-          className: styles$4.exportOverlay,
+          className: styles$5.exportOverlay,
           children: jsxRuntimeExports.jsxs("div", {
-            className: styles$4.folderPrompt,
+            className: styles$5.folderPrompt,
             role: "dialog",
             "aria-modal": "true",
             children: [
               jsxRuntimeExports.jsx("div", {
-                className: styles$4.folderPromptTitle,
+                className: styles$5.folderPromptTitle,
                 children: "Export story"
               }),
               jsxRuntimeExports.jsx("div", {
-                className: styles$4.folderPromptBody,
+                className: styles$5.folderPromptBody,
                 children: "The images are read from remote URLs. Link to them, or save a compressed OME-TIFF copy in the story folder?"
               }),
               jsxRuntimeExports.jsxs("div", {
-                className: styles$4.folderPromptActions,
+                className: styles$5.folderPromptActions,
                 children: [
                   jsxRuntimeExports.jsx("button", {
                     type: "button",
-                    className: styles$4.folderPromptPrimary,
+                    className: styles$5.folderPromptPrimary,
                     onClick: sourcePrompt.onLinkRemote,
                     children: "Link remote images"
                   }),
@@ -333539,18 +333252,18 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
             ]
           })
         }) : folderPrompt2 ? jsxRuntimeExports.jsx("div", {
-          className: styles$4.exportOverlay,
+          className: styles$5.exportOverlay,
           children: jsxRuntimeExports.jsxs("div", {
-            className: styles$4.folderPrompt,
+            className: styles$5.folderPrompt,
             role: "dialog",
             "aria-modal": "true",
             children: [
               jsxRuntimeExports.jsx("div", {
-                className: styles$4.folderPromptTitle,
+                className: styles$5.folderPromptTitle,
                 children: "Export story"
               }),
               jsxRuntimeExports.jsxs("div", {
-                className: styles$4.folderPromptBody,
+                className: styles$5.folderPromptBody,
                 children: [
                   "Update the existing folder \u201C",
                   folderPrompt2.folderName,
@@ -333558,11 +333271,11 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
                 ]
               }),
               jsxRuntimeExports.jsxs("div", {
-                className: styles$4.folderPromptActions,
+                className: styles$5.folderPromptActions,
                 children: [
                   jsxRuntimeExports.jsxs("button", {
                     type: "button",
-                    className: styles$4.folderPromptPrimary,
+                    className: styles$5.folderPromptPrimary,
                     onClick: folderPrompt2.onUpdateExisting,
                     children: [
                       "Update \u201C",
@@ -333585,7 +333298,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
             ]
           })
         }) : exporting ? jsxRuntimeExports.jsx("div", {
-          className: styles$4.exportOverlay,
+          className: styles$5.exportOverlay,
           children: jsxRuntimeExports.jsx(ImageExporter, {
             ...exporterProps
           })
@@ -333822,7 +333535,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   const prefix = "_prefix_17nwv_44";
   const input = "_input_17nwv_49";
   const inputWide = "_inputWide_17nwv_61";
-  const styles$3 = {
+  const styles$4 = {
     toolbar,
     group,
     field,
@@ -333857,15 +333570,15 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       if (!skip && Number.isFinite(n2)) onCommit(n2);
     };
     return jsxRuntimeExports.jsxs("label", {
-      className: styles$3.field,
+      className: styles$4.field,
       title: label2,
       children: [
         prefix2 ? jsxRuntimeExports.jsx("span", {
-          className: styles$3.prefix,
+          className: styles$4.prefix,
           children: prefix2
         }) : null,
         jsxRuntimeExports.jsx("input", {
-          className: `${minervaTheme.input} ${styles$3.input} ${wide ? styles$3.inputWide : ""}`,
+          className: `${minervaTheme.input} ${styles$4.input} ${wide ? styles$4.inputWide : ""}`,
           type: "text",
           inputMode: "decimal",
           value: draft ?? value,
@@ -333899,12 +333612,12 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       doc.setImages(setImageOrientation(doc.images, imageId, withOrientation(o2, patch2)));
     };
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$3.toolbar,
+      className: styles$4.toolbar,
       role: "toolbar",
       "aria-label": "Arrange image",
       children: [
         jsxRuntimeExports.jsxs("div", {
-          className: styles$3.group,
+          className: styles$4.group,
           children: [
             jsxRuntimeExports.jsx(PanelIconButton, {
               title: "Rotate left 90\xB0",
@@ -333935,7 +333648,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
           ]
         }),
         jsxRuntimeExports.jsxs("div", {
-          className: styles$3.group,
+          className: styles$4.group,
           children: [
             jsxRuntimeExports.jsx(PanelIconButton, {
               title: "Flip horizontal",
@@ -333954,7 +333667,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
           ]
         }),
         jsxRuntimeExports.jsxs("div", {
-          className: styles$3.group,
+          className: styles$4.group,
           children: [
             jsxRuntimeExports.jsx(NumberField, {
               label: "Microns per pixel",
@@ -333989,7 +333702,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
           ]
         }),
         jsxRuntimeExports.jsx("div", {
-          className: styles$3.group,
+          className: styles$4.group,
           children: jsxRuntimeExports.jsx(PanelActionButton, {
             disabled: isIdentityOrientation(o2),
             onClick: () => commit({
@@ -334008,7 +333721,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
   const stem = "_stem_y32ny_27";
   const handle = "_handle_y32ny_32";
   const knob = "_knob_y32ny_33";
-  const styles$2 = {
+  const styles$3 = {
     layer,
     frame,
     body,
@@ -334259,14 +333972,14 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
       });
     };
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$2.layer,
+      className: styles$3.layer,
       children: [
         jsxRuntimeExports.jsxs("svg", {
-          className: styles$2.frame,
+          className: styles$3.frame,
           "aria-hidden": true,
           children: [
             jsxRuntimeExports.jsx("polygon", {
-              className: styles$2.body,
+              className: styles$3.body,
               points: [
                 nw,
                 ne2,
@@ -334280,14 +333993,14 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
               }
             }),
             jsxRuntimeExports.jsx("line", {
-              className: styles$2.stem,
+              className: styles$3.stem,
               x1: n2[0],
               y1: n2[1],
               x2: knob2[0],
               y2: knob2[1]
             }),
             HANDLES.map(([u2, v2], i2) => i2 % 2 === 1 && !showEdgeHandles ? null : jsxRuntimeExports.jsx("rect", {
-              className: styles$2.handle,
+              className: styles$3.handle,
               x: points[i2][0] - HANDLE_SIZE / 2,
               y: points[i2][1] - HANDLE_SIZE / 2,
               width: HANDLE_SIZE,
@@ -334298,7 +334011,7 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
               onPointerDown: (e2) => startResize(e2, i2)
             }, `${u2},${v2}`)),
             jsxRuntimeExports.jsxs("g", {
-              className: styles$2.knob,
+              className: styles$3.knob,
               transform: `translate(${knob2[0]} ${knob2[1]})`,
               onPointerDown: startRotate,
               children: [
@@ -334322,6 +334035,293 @@ ${this.fragmentDiscardExpression_ ? `  if (${this.fragmentDiscardExpression_}) {
           imageId,
           orientation: o2,
           fileUmPerPixel: fileFrame.umPerPixelX
+        })
+      ]
+    });
+  }
+  const main = "_main_1f6ai_1";
+  const viewerInfo = "_viewerInfo_1f6ai_6";
+  const viewerInfoButton = "_viewerInfoButton_1f6ai_14";
+  const viewerInfoPanel = "_viewerInfoPanel_1f6ai_15";
+  const lensRing = "_lensRing_1f6ai_20";
+  const lensBody = "_lensBody_1f6ai_26";
+  const lensRingSvg = "_lensRingSvg_1f6ai_38";
+  const lensEdge = "_lensEdge_1f6ai_44";
+  const lensCap = "_lensCap_1f6ai_45";
+  const lensResizeCap = "_lensResizeCap_1f6ai_65";
+  const lensResizeArrow = "_lensResizeArrow_1f6ai_70";
+  const lensSpinner = "_lensSpinner_1f6ai_79";
+  const lensLabel = "_lensLabel_1f6ai_97";
+  const lensChip = "_lensChip_1f6ai_107";
+  const lensChipLabel = "_lensChipLabel_1f6ai_142";
+  const viewerInfoPanelHead = "_viewerInfoPanelHead_1f6ai_184";
+  const viewerInfoClose = "_viewerInfoClose_1f6ai_194";
+  const viewerInfoList = "_viewerInfoList_1f6ai_208";
+  const viewerInfoStamp = "_viewerInfoStamp_1f6ai_225";
+  const viewerInfoFooter = "_viewerInfoFooter_1f6ai_235";
+  const squareViewportOverlay = "_squareViewportOverlay_1f6ai_288";
+  const styles$2 = {
+    main,
+    viewerInfo,
+    viewerInfoButton,
+    viewerInfoPanel,
+    lensRing,
+    lensBody,
+    lensRingSvg,
+    lensEdge,
+    lensCap,
+    lensResizeCap,
+    lensResizeArrow,
+    lensSpinner,
+    lensLabel,
+    lensChip,
+    lensChipLabel,
+    viewerInfoPanelHead,
+    viewerInfoClose,
+    viewerInfoList,
+    viewerInfoStamp,
+    viewerInfoFooter,
+    squareViewportOverlay
+  };
+  const CAP_PX = 45;
+  const CAP_GAP_PX = 3;
+  const INK_DY = "0.09em";
+  const DEG = Math.PI / 180;
+  const compass = (deg) => (deg - 90) * DEG;
+  const RESIZE_ANGLE = compass(120);
+  const chordAngle = (chord, r2) => 2 * Math.asin(Math.min(1, chord / (2 * r2)));
+  function tracks(radius) {
+    const needed = chordAngle(CAP_PX + CAP_GAP_PX, radius);
+    const resizeShort = Math.max(0, needed - 10 * DEG);
+    return {
+      opacity: {
+        start: compass(310),
+        sweep: 100 * DEG,
+        upright: 90
+      },
+      magnify: {
+        start: compass(230),
+        sweep: -(100 * DEG - resizeShort),
+        upright: -90
+      }
+    };
+  }
+  function rimCap(c2, r2, t2) {
+    const h2 = CAP_PX / 2;
+    const a2 = chordAngle(h2, r2);
+    const at = (angle2) => `${c2 + r2 * Math.cos(angle2)} ${c2 + r2 * Math.sin(angle2)}`;
+    return `M ${at(t2 - a2)} A ${h2} ${h2} 0 1 1 ${at(t2 + a2)} A ${r2} ${r2} 0 0 0 ${at(t2 - a2)} Z`;
+  }
+  function arcPosition(arc, [dx, dy]) {
+    const span = Math.abs(arc.sweep);
+    const gap2 = 2 * Math.PI - span;
+    let along = (Math.atan2(dy, dx) - arc.start) * Math.sign(arc.sweep);
+    while (along < -gap2 / 2) along += 2 * Math.PI;
+    while (along >= span + gap2 / 2) along -= 2 * Math.PI;
+    return along / span;
+  }
+  const clamp01 = (t2) => Math.min(1, Math.max(0, t2));
+  const magnificationAt = (t2) => LENS_MAGNIFICATION_MAX ** t2;
+  const magnificationPosition = (m2) => clamp01(Math.log(m2) / Math.log(LENS_MAGNIFICATION_MAX));
+  function LensSpinner(props) {
+    const [loading2, setLoading] = reactExports.useState(false);
+    reactExports.useImperativeHandle(props.handle, () => ({
+      setLoading
+    }), []);
+    return loading2 ? jsxRuntimeExports.jsx("output", {
+      className: styles$2.lensSpinner,
+      style: {
+        left: props.at,
+        top: props.at
+      },
+      "aria-label": "Loading the lens",
+      children: jsxRuntimeExports.jsx("div", {
+        className: minervaTheme.spinnerMd,
+        "aria-hidden": "true"
+      })
+    }) : null;
+  }
+  function LensRing(props) {
+    const { centre, radius } = props;
+    const rootRef = reactExports.useRef(null);
+    const drag = reactExports.useRef(null);
+    const half = radius + CAP_PX;
+    const arcs = tracks(radius);
+    const sliders = {
+      opacity: {
+        arc: arcs.opacity,
+        t: props.opacity
+      },
+      magnify: {
+        arc: arcs.magnify,
+        t: magnificationPosition(props.magnification)
+      }
+    };
+    const offset = (event) => {
+      var _a2;
+      const box2 = (_a2 = rootRef.current) == null ? void 0 : _a2.getBoundingClientRect();
+      return box2 ? [
+        event.clientX - box2.left - half,
+        event.clientY - box2.top - half
+      ] : null;
+    };
+    const start = (kind) => (event) => {
+      const p2 = event.button === 0 && offset(event);
+      if (!p2) return;
+      event.preventDefault();
+      try {
+        event.currentTarget.setPointerCapture(event.pointerId);
+      } catch {
+      }
+      let dx = p2[0];
+      if (kind === "resize") dx = Math.hypot(p2[0], p2[1]) - radius;
+      else if (kind !== "move") {
+        dx = arcPosition(sliders[kind].arc, p2) - sliders[kind].t;
+      }
+      drag.current = {
+        id: event.pointerId,
+        kind,
+        dx,
+        dy: p2[1]
+      };
+    };
+    const dragMove = reactExports.useRef(() => {
+    });
+    const dragEnd = reactExports.useRef(() => {
+    });
+    dragEnd.current = (event) => {
+      const d2 = drag.current;
+      if (!d2 || event && event.pointerId !== d2.id) return;
+      drag.current = null;
+      if (d2.kind === "resize" || d2.kind === "magnify") props.onRelease();
+    };
+    dragMove.current = (event) => {
+      const d2 = drag.current;
+      if (!d2 || event.pointerId !== d2.id) return;
+      if (event.pointerType === "mouse" && (event.buttons & 1) === 0) {
+        dragEnd.current(event);
+        return;
+      }
+      const p2 = offset(event);
+      if (!p2) return;
+      if (d2.kind === "move") {
+        props.onMove([
+          centre[0] + p2[0] - d2.dx,
+          centre[1] + p2[1] - d2.dy
+        ]);
+      } else if (d2.kind === "resize") {
+        const next2 = Math.hypot(p2[0], p2[1]) - d2.dx;
+        props.onResize(Math.min(LENS_RADIUS_MAX_PX, Math.max(LENS_RADIUS_MIN_PX, next2)));
+      } else {
+        const t2 = clamp01(arcPosition(sliders[d2.kind].arc, p2) - d2.dx);
+        if (d2.kind === "opacity") props.onOpacity(t2);
+        else props.onMagnify(magnificationAt(t2));
+      }
+    };
+    reactExports.useEffect(() => {
+      const move = (event) => dragMove.current(event);
+      const end = (event) => dragEnd.current(event);
+      const blur = () => dragEnd.current();
+      window.addEventListener("pointermove", move);
+      window.addEventListener("pointerup", end);
+      window.addEventListener("pointercancel", end);
+      window.addEventListener("blur", blur);
+      return () => {
+        window.removeEventListener("pointermove", move);
+        window.removeEventListener("pointerup", end);
+        window.removeEventListener("pointercancel", end);
+        window.removeEventListener("blur", blur);
+      };
+    }, []);
+    const inCap = radius + 2 * CAP_PX / (3 * Math.PI);
+    const onCap = (angle2) => ({
+      x: half + inCap * Math.cos(angle2),
+      y: half + inCap * Math.sin(angle2)
+    });
+    const sliderCap = (kind, label2, title7) => {
+      const { arc, t: t2 } = sliders[kind];
+      const angle2 = arc.start + arc.sweep * t2;
+      const { x: x2, y: y2 } = onCap(angle2);
+      const tilt = angle2 * 180 / Math.PI + arc.upright;
+      return jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, {
+        children: [
+          jsxRuntimeExports.jsx("path", {
+            className: styles$2.lensCap,
+            d: rimCap(half, radius, angle2),
+            onPointerDown: start(kind),
+            children: jsxRuntimeExports.jsx("title", {
+              children: title7
+            })
+          }),
+          jsxRuntimeExports.jsx("text", {
+            className: styles$2.lensLabel,
+            x: x2,
+            y: y2,
+            dy: INK_DY,
+            transform: `rotate(${tilt} ${x2} ${y2})`,
+            children: label2
+          })
+        ]
+      });
+    };
+    const percent = Math.round(props.opacity * 100);
+    const times = formatMagnification(props.magnification);
+    const grip = onCap(RESIZE_ANGLE);
+    return jsxRuntimeExports.jsxs("div", {
+      ref: rootRef,
+      className: styles$2.lensRing,
+      style: {
+        left: centre[0] - half,
+        top: centre[1] - half,
+        width: half * 2,
+        height: half * 2
+      },
+      onWheel: props.onWheel,
+      children: [
+        jsxRuntimeExports.jsx("div", {
+          className: styles$2.lensBody,
+          style: {
+            left: CAP_PX,
+            top: CAP_PX,
+            width: radius * 2,
+            height: radius * 2
+          },
+          onPointerDown: start("move")
+        }),
+        jsxRuntimeExports.jsx(LensSpinner, {
+          handle: props.spinner,
+          at: half
+        }),
+        jsxRuntimeExports.jsxs("svg", {
+          className: styles$2.lensRingSvg,
+          width: half * 2,
+          height: half * 2,
+          children: [
+            jsxRuntimeExports.jsx("title", {
+              children: "Lens"
+            }),
+            jsxRuntimeExports.jsx("circle", {
+              className: styles$2.lensEdge,
+              cx: half,
+              cy: half,
+              r: radius
+            }),
+            jsxRuntimeExports.jsx("path", {
+              className: `${styles$2.lensCap} ${styles$2.lensResizeCap}`,
+              d: rimCap(half, radius, RESIZE_ANGLE),
+              onPointerDown: start("resize"),
+              children: jsxRuntimeExports.jsx("title", {
+                children: "Resize lens"
+              })
+            }),
+            jsxRuntimeExports.jsx("path", {
+              className: styles$2.lensResizeArrow,
+              transform: `translate(${grip.x} ${grip.y}) rotate(45)`,
+              d: "M -6 0 H 6 M -3 -3 L -6 0 L -3 3 M 3 -3 L 6 0 L 3 3"
+            }),
+            sliderCap("opacity", `${percent}%`, `Lens opacity ${percent}%`),
+            sliderCap("magnify", times, `Magnification ${times}`)
+          ]
         })
       ]
     });
@@ -335195,6 +335195,7 @@ uniform classStyleUniforms {
   }
   const LENS_LAYER_ID_PREFIX = "lens:";
   const LENS_MASK_LAYER_ID = `${LENS_LAYER_ID_PREFIX}mask`;
+  const LENS_MASK = new MaskExtension();
   const CIRCLE_SEGMENTS = 128;
   const layerManagerOf = (deck) => deck.layerManager;
   function isLensLayer(layer2) {
@@ -335267,7 +335268,7 @@ uniform classStyleUniforms {
       });
     });
   }
-  function clipLensImageLayers(layers, maskExtension, visible, magnify) {
+  function clipLensImageLayers(layers, visible, magnify) {
     const zoom = magnify && magnify.factor !== 1 ? new Matrix4().translate([
       magnify.centre[0],
       magnify.centre[1],
@@ -335286,7 +335287,7 @@ uniform classStyleUniforms {
       return layer2.clone({
         extensions: [
           ...layer2.props.extensions ?? [],
-          maskExtension
+          LENS_MASK
         ],
         maskId: LENS_MASK_LAYER_ID,
         visible,
@@ -335754,7 +335755,6 @@ uniform classStyleUniforms {
     viewportSizeRef.current = viewportSize;
     const [lensPlace, setLensPlace] = reactExports.useState(null);
     const [lensHidden, setLensHidden] = reactExports.useState(false);
-    const maskExtension = reactExports.useMemo(() => new MaskExtension(), []);
     const lensSpinnerRef = reactExports.useRef(null);
     const lensKey = (lens2 == null ? void 0 : lens2.waypointId) ?? "";
     const [lensOverride, setLensOverride] = reactExports.useState({
@@ -335776,11 +335776,9 @@ uniform classStyleUniforms {
     const lensMagnification = (own2 == null ? void 0 : own2.magnification) ?? (lens2 == null ? void 0 : lens2.magnification) ?? 1;
     const saveLensDrag = () => {
       if (!(lens2 == null ? void 0 : lens2.save) || !own2) return;
-      const { radius, magnification } = own2;
-      if (radius === void 0 && magnification === void 0) return;
       lens2.save({
-        radius,
-        magnification
+        radius: own2.radius,
+        magnification: own2.magnification
       });
       setLensOverride({
         key: lensKey,
@@ -336096,10 +336094,9 @@ uniform classStyleUniforms {
     ]);
     const lensCx = lensCentreScreen == null ? void 0 : lensCentreScreen[0];
     const lensCy = lensCentreScreen == null ? void 0 : lensCentreScreen[1];
-    const clippedLensImageLayers = reactExports.useMemo(() => lensArmed ? clipLensImageLayers(lensImageLayers, maskExtension, lensShown) : EMPTY_LAYERS, [
+    const clippedLensImageLayers = reactExports.useMemo(() => lensArmed ? clipLensImageLayers(lensImageLayers, lensShown) : EMPTY_LAYERS, [
       lensArmed,
       lensImageLayers,
-      maskExtension,
       lensShown
     ]);
     const layersBeforeLens = reactExports.useMemo(() => [
@@ -336124,7 +336121,7 @@ uniform classStyleUniforms {
         lensCx,
         lensCy
       ], flat, viewportSizeRef.current);
-      const images2 = lensMagnification > 1 ? clipLensImageLayers(lensImageLayers, maskExtension, true, {
+      const images2 = lensMagnification > 1 ? clipLensImageLayers(lensImageLayers, true, {
         centre: center,
         factor: lensMagnification
       }) : clippedLensImageLayers;
@@ -336145,7 +336142,6 @@ uniform classStyleUniforms {
       overlayLayers,
       clippedLensImageLayers,
       lensImageLayers,
-      maskExtension,
       lensMagnification,
       lensRadius,
       lensOpacity
@@ -336390,7 +336386,7 @@ uniform classStyleUniforms {
       return null;
     }
     return jsxRuntimeExports.jsxs("div", {
-      className: styles$e.main,
+      className: styles$2.main,
       ref: setRoot,
       children: [
         jsxRuntimeExports.jsx(DeckGL, {
@@ -336460,7 +336456,7 @@ uniform classStyleUniforms {
         }) : null,
         playback && lensArmed && lens2 ? jsxRuntimeExports.jsxs("button", {
           type: "button",
-          className: styles$e.lensChip,
+          className: styles$2.lensChip,
           "aria-pressed": !lensHidden,
           title: `${lensHidden ? "Show" : "Hide"} the lens (L)`,
           onClick: () => setLensHidden((hidden) => !hidden),
@@ -336484,29 +336480,29 @@ uniform classStyleUniforms {
               ]
             }),
             jsxRuntimeExports.jsx("span", {
-              className: styles$e.lensChipLabel,
+              className: styles$2.lensChipLabel,
               children: lensHidden ? "Lens off" : `Lens: ${lens2.groupName}`
             })
           ]
         }) : null,
         jsxRuntimeExports.jsxs("div", {
-          className: styles$e.viewerInfo,
+          className: styles$2.viewerInfo,
           ref: pyramidInfoRef,
           children: [
             pyramidInfoOpen ? jsxRuntimeExports.jsxs("div", {
-              className: styles$e.viewerInfoPanel,
+              className: styles$2.viewerInfoPanel,
               role: "dialog",
               "aria-label": "Image list and resolution",
               children: [
                 jsxRuntimeExports.jsxs("div", {
-                  className: styles$e.viewerInfoPanelHead,
+                  className: styles$2.viewerInfoPanelHead,
                   children: [
                     jsxRuntimeExports.jsx("span", {
                       children: "Images"
                     }),
                     jsxRuntimeExports.jsx("button", {
                       type: "button",
-                      className: styles$e.viewerInfoClose,
+                      className: styles$2.viewerInfoClose,
                       "aria-label": "Close image list",
                       onClick: () => setPyramidInfoOpen(false),
                       children: "\xD7"
@@ -336514,14 +336510,14 @@ uniform classStyleUniforms {
                   ]
                 }),
                 pyramidHud.length > 0 ? jsxRuntimeExports.jsx("output", {
-                  className: styles$e.viewerInfoList,
+                  className: styles$2.viewerInfoList,
                   children: pyramidHud.map((line2) => jsxRuntimeExports.jsx("div", {
                     title: line2.text,
                     children: line2.text
                   }, line2.key))
                 }) : null,
                 jsxRuntimeExports.jsx("div", {
-                  className: styles$e.viewerInfoStamp,
+                  className: styles$2.viewerInfoStamp,
                   title: [
                     BUILD_STAMP == null ? void 0 : BUILD_STAMP.title,
                     navigator.userAgent
@@ -336531,14 +336527,14 @@ uniform classStyleUniforms {
                   }) : null
                 }),
                 props.infoFooter ? jsxRuntimeExports.jsx("div", {
-                  className: styles$e.viewerInfoFooter,
+                  className: styles$2.viewerInfoFooter,
                   children: props.infoFooter
                 }) : null
               ]
             }) : null,
             jsxRuntimeExports.jsx("button", {
               type: "button",
-              className: styles$e.viewerInfoButton,
+              className: styles$2.viewerInfoButton,
               "aria-label": "Image list and resolution",
               "aria-expanded": pyramidInfoOpen,
               onClick: () => setPyramidInfoOpen((open2) => !open2),
@@ -336576,7 +336572,7 @@ uniform classStyleUniforms {
           ]
         }),
         showSquareViewportOverlay && jsxRuntimeExports.jsx("div", {
-          className: styles$e.squareViewportOverlay,
+          className: styles$2.squareViewportOverlay,
           style: squareViewportStyle
         })
       ]

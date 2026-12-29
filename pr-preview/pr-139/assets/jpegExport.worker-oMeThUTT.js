@@ -4359,11 +4359,10 @@ const ClassViewSchema = objectType({
   colors: arrayType(objectType({ name: stringType(), color: ColorSchema })).default([])
 });
 const WaypointLensSchema = objectType({
-  /** Group drawn inside the lens; references {@link ChannelGroup.id}. */
   groupId: IdSchema,
   /** Screen pixels, independent of zoom. */
   radius: numberType().positive(),
-  /** How much larger the lens group draws than the view. Missing means 1. */
+  /** Missing means 1. */
   magnification: numberType().min(1).optional()
 });
 const waypointObjectZ = objectType({
