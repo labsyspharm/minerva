@@ -1,12 +1,12 @@
 import * as React from "react";
 import minervaTheme from "@/components/shared/minervaTheme.module.css";
-import { formatMagnification } from "@/components/shared/viewer/LensRing";
 import type {
   Channel,
   ChannelGroup,
   WaypointLens,
 } from "@/lib/stores/documentStore";
 import {
+  formatMagnification,
   LENS_DEFAULT_RADIUS_PX,
   LENS_MAGNIFICATION_MAX,
   LENS_RADIUS_MAX_PX,
@@ -16,7 +16,7 @@ import {
 import { ChannelGroupDropdown } from "./ChannelGroupDropdown";
 import styles from "./WaypointsList.module.css";
 
-/** A labelled range that saves on release, so a drag is one undo step. */
+/** Saves on release, so a drag is one undo step. */
 function LensSlider(props: {
   label: string;
   min: number;
@@ -63,10 +63,9 @@ function LensSlider(props: {
   );
 }
 
-/** Waypoint detail: show another channel group inside a circle on the image. */
 export function WaypointLensSettings(props: {
   lens: WaypointLens | undefined;
-  /** The waypoint's own group, not offered: unmagnified it shows nothing new. */
+  /** Not offered: unmagnified it would show nothing new. */
   baseGroupId: string | undefined;
   groups: ChannelGroup[];
   sourceChannels: Channel[];

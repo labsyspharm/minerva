@@ -16,9 +16,7 @@ function channelNamesForGroup(
     .map((sc) => sc.name);
 }
 
-/** Channel group picker showing each group's channel names under its title. */
 export function ChannelGroupDropdown(props: {
-  /** For a `<label htmlFor>`. */
   id?: string;
   groups: ChannelGroup[];
   sourceChannels: Channel[];

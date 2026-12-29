@@ -13,7 +13,6 @@ import {
 import "@deck.gl/widgets/stylesheet.css";
 
 import type { Layer } from "@deck.gl/core";
-import { MaskExtension } from "@deck.gl/extensions";
 import { PolygonLayer } from "@deck.gl/layers";
 import { ImageArrangeBox } from "@/components/shared/viewer/ImageArrangeBox";
 import {
@@ -417,16 +416,16 @@ export type ImageViewerProps = {
   preserveDrawingBuffer?: boolean;
   /** Last row of the info panel (the published player's Edit link). */
   infoFooter?: ReactNode;
-  /** Waypoint lens to arm, and its group's layers at a given fade (`useViewerLayers`). */
   lens?: ActiveLens | null;
+  /** The lens group's layers at a given fade (`useViewerLayers`). */
   buildLensImageLayers?: ((opacity: number) => Layer[]) | null;
-  /** Story playback (published player, authoring preview) rather than editing. */
+  /** Published player or authoring preview. */
   playback?: boolean;
 };
 
 const EMPTY_LAYERS: Layer[] = [];
 
-/** A reader's own lens fade, size and magnification, for one waypoint's lens. */
+/** Changes made on one waypoint's lens in the viewer. */
 type LensOverride = {
   key: string;
   opacity?: number;
@@ -434,7 +433,6 @@ type LensOverride = {
   magnification?: number;
 };
 
-/** Viewer-local screen point → world, for a flat orthographic camera. */
 function screenToWorld(
   [sx, sy]: [number, number],
   flat: { zoom: number; target: [number, number, number] },
@@ -447,7 +445,6 @@ function screenToWorld(
   ];
 }
 
-/** Keep the lens centre inside the view. */
 function clampToView(
   [x, y]: [number, number],
   view: { width: number; height: number },
@@ -721,27 +718,20 @@ export const ImageViewer = (props: ImageViewerProps) => {
   const viewportSizeRef = useRef(viewportSize);
   viewportSizeRef.current = viewportSize;
 
-  // --- Waypoint lens ---------------------------------------------------------
-  // The lens stays at a screen position (the view's centre until dragged)
-  // while the image pans under it. Its clip circle is in world coordinates, so
-  // every camera change rebuilds the layers and hands them to Deck in the same
-  // frame (see handleViewStateChange); a React render would land late.
+  // The lens stays at a screen point while the image pans under it, so its
+  // world-space clip circle is rebuilt on every camera change.
   const [lensPlace, setLensPlace] = useState<[number, number] | null>(null);
   const [lensHidden, setLensHidden] = useState(false);
-  const maskExtension = useMemo(() => new MaskExtension(), []);
-  /** The lens's spinner, told after each frame whether tiles under it load. */
   const lensSpinnerRef = useRef<LensSpinnerHandle>(null);
-  // Changes made on the lens last until another waypoint's lens shows. Authors
-  // save size and magnification on release (see saveLensDrag); opacity only
-  // ever shapes this view.
+  // Kept until another waypoint's lens shows. Authors save size and
+  // magnification on release; opacity is never saved.
   const lensKey = lens?.waypointId ?? "";
   const [lensOverride, setLensOverride] = useState<LensOverride>({ key: "" });
   const own = lensOverride.key === lensKey ? lensOverride : null;
   const overrideLens = (patch: Omit<LensOverride, "key">) =>
     setLensOverride((prev) => {
       const same = prev.key === lensKey;
-      // A drag held past a limit repeats the same value: keep the state, so
-      // nothing re-renders (each render also redraws Deck).
+      // A drag held past a limit repeats its value; every render redraws Deck.
       const keys = Object.keys(patch) as (keyof typeof patch)[];
       if (same && keys.every((k) => prev[k] === patch[k])) return prev;
       return { ...(same ? prev : {}), ...patch, key: lensKey };
@@ -751,10 +741,7 @@ export const ImageViewer = (props: ImageViewerProps) => {
   const lensMagnification = own?.magnification ?? lens?.magnification ?? 1;
   const saveLensDrag = () => {
     if (!lens?.save || !own) return;
-    const { radius, magnification } = own;
-    if (radius === undefined && magnification === undefined) return;
-    lens.save({ radius, magnification });
-    // The waypoint now holds them.
+    lens.save({ radius: own.radius, magnification: own.magnification });
     setLensOverride({ key: lensKey, opacity: own.opacity });
   };
   const lensImageLayers = useMemo(
@@ -762,11 +749,10 @@ export const ImageViewer = (props: ImageViewerProps) => {
     [buildLensImageLayers, lensOpacity],
   );
   const lensArmed = lens != null && lensImageLayers.length > 0;
-  /** Every layer for a camera while the lens shows, for camera callbacks. */
+  /** Set while the lens shows. */
   const layersForCameraRef = useRef<
     ((camera: OrthographicViewState) => AnyLayer[]) | null
   >(null);
-  // Readers toggle the lens; authors see it whenever they edit a lens waypoint.
   useEffect(() => {
     if (!lensArmed || !playback) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -778,10 +764,9 @@ export const ImageViewer = (props: ImageViewerProps) => {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [lensArmed, playback]);
-  // Readers can hide the lens; while editing, drawing tools own the canvas.
+  // While editing, drawing tools own the canvas.
   const lensShown =
     lensArmed && (playback ? !lensHidden : activeTool === "move");
-  // Keep the centre on screen.
   const lensCentreScreen = lensShown
     ? clampToView(
         lensPlace ?? [viewportSize.width / 2, viewportSize.height / 2],
@@ -1084,16 +1069,15 @@ export const ImageViewer = (props: ImageViewerProps) => {
   const clippedLensImageLayers = useMemo(
     () =>
       lensArmed
-        ? clipLensImageLayers(lensImageLayers, maskExtension, lensShown)
+        ? clipLensImageLayers(lensImageLayers, lensShown)
         : EMPTY_LAYERS,
-    [lensArmed, lensImageLayers, maskExtension, lensShown],
+    [lensArmed, lensImageLayers, lensShown],
   );
   // Over the base masks, under annotations: the lens shows its group only.
   const layersBeforeLens = useMemo(
     () => [worldPickSurfaceLayer, ...imageLayers, ...maskDisplayLayers],
     [worldPickSurfaceLayer, imageLayers, maskDisplayLayers],
   );
-  /** Every layer for a camera: the lens clip circle (and magnification) follow it. */
   const layersForCamera = useCallback(
     (camera: OrthographicViewState): AnyLayer[] => {
       const flat = toFlatViewState(camera);
@@ -1111,7 +1095,7 @@ export const ImageViewer = (props: ImageViewerProps) => {
       );
       const images =
         lensMagnification > 1
-          ? clipLensImageLayers(lensImageLayers, maskExtension, true, {
+          ? clipLensImageLayers(lensImageLayers, true, {
               centre: center,
               factor: lensMagnification,
             })
@@ -1134,7 +1118,6 @@ export const ImageViewer = (props: ImageViewerProps) => {
       overlayLayers,
       clippedLensImageLayers,
       lensImageLayers,
-      maskExtension,
       lensMagnification,
       lensRadius,
       lensOpacity,
@@ -1394,7 +1377,7 @@ export const ImageViewer = (props: ImageViewerProps) => {
       } else if (nextViewState) {
         cameraRef.current = nextViewState as OrthographicViewState;
       }
-      // Same frame as the new camera; a React render would land a frame late.
+      // A React render would land a frame late.
       const withLens = layersForCameraRef.current;
       const deck = deckRef.current?.deck;
       if (withLens && deck) setDeckLayersNow(deck, withLens(cameraRef.current));

@@ -1,40 +1,33 @@
-import type { Deck, Layer, LayerExtension, LayerManager } from "@deck.gl/core";
+import type { Deck, Layer, LayerManager } from "@deck.gl/core";
+import { MaskExtension } from "@deck.gl/extensions";
 import { SolidPolygonLayer } from "@deck.gl/layers";
 import { Matrix4 } from "@math.gl/core";
 import { makeCircle } from "@/lib/shapes/brushStroke";
 
-/**
- * Waypoint lens: a circle that stays put on screen and shows another channel
- * group inside it. The lens group's image layers draw over the base, clipped
- * by a mask polygon. At full opacity a dark disc goes under them so
- * semi-transparent images do not let the base group show through. The ring
- * and its caps (opacity, resize, magnification) are DOM: see LensRing.
- */
+// The lens group's image layers draw over the base, clipped by a mask circle.
+// The ring and its caps are DOM (LensRing).
 
-/** Every lens layer id starts with this, so a draw can leave the lens out. */
 export const LENS_LAYER_ID_PREFIX = "lens:";
 const LENS_MASK_LAYER_ID = `${LENS_LAYER_ID_PREFIX}mask`;
+const LENS_MASK = new MaskExtension();
 
-/** Enough segments that the edge reads as a circle at the largest lens (600px). */
+/** Smooth at the largest lens (600px). */
 const CIRCLE_SEGMENTS = 128;
 
 type XY = [number, number];
 
-/** Deck keeps its layer manager protected; the lens needs it to act in-frame. */
+/** Deck keeps its layer manager protected; the lens needs it within a frame. */
 const layerManagerOf = (deck: Deck) =>
   (deck as unknown as { layerManager: LayerManager | null }).layerManager;
 
-/** True for a lens layer or any sublayer it generated. */
 function isLensLayer(layer: Layer): boolean {
   const root = (layer as Layer & { root?: Layer }).root ?? layer;
   return root.id.startsWith(LENS_LAYER_ID_PREFIX);
 }
 
 /**
- * Draw one frame now without the lens, for a canvas read (waypoint
- * thumbnails). Layer changes through `setProps` wait for the next frame, but
- * `_drawLayers` takes a layer list; @deck.gl/react calls it the same way.
- * Call `deck.redraw(reason)` afterwards to put the lens back.
+ * Draw one frame without the lens, for a canvas read (waypoint thumbnails).
+ * Call `deck.redraw(reason)` afterwards to put it back.
  */
 export function drawDeckWithoutLens(deck: Deck): void {
   const layers = layerManagerOf(deck)?.getLayers();
@@ -45,11 +38,9 @@ export function drawDeckWithoutLens(deck: Deck): void {
 }
 
 /**
- * Apply a new layer list to Deck now, without a React render. The lens clip
- * circle is in world coordinates, so it must change with the camera: queued
- * layers wait for Deck's next frame, but @deck.gl/react can draw before that
- * (from its own effect) with the new camera, so they are applied at once.
- * @deck.gl/react re-sends its own list on the next render.
+ * Apply layers now, without a React render. The clip circle is in world
+ * coordinates, and @deck.gl/react can draw the new camera before Deck's next
+ * frame would apply queued layers.
  */
 export function setDeckLayersNow(deck: Deck, layers: unknown[]): void {
   const manager = layerManagerOf(deck);
@@ -67,10 +58,9 @@ type TilesetLayer = Layer & {
 };
 
 /**
- * Whether any tile the lens shows is still loading. The lens group's tile
- * layers fetch for the whole view, so only tiles under the circle count: the
- * circle's box is taken into each tile layer's own coordinates (its image
- * placement and any magnification) and checked against its selected tiles.
+ * Whether a tile under the circle is still loading. The lens layers fetch for
+ * the whole view, so the circle's box is taken into each tile layer's own
+ * coordinates (image placement and magnification) and checked against its tiles.
  */
 export function lensTilesLoading(deck: Deck): boolean {
   const layers = layerManagerOf(deck)?.getLayers() ?? [];
@@ -113,14 +103,12 @@ export function lensTilesLoading(deck: Deck): boolean {
 }
 
 /**
- * Clip the lens group's image layers to the lens circle. They stay mounted
- * while hidden so their tiles keep loading and the lens shows at once.
- * Magnification scales them about the world point under the lens centre, on
- * top of each layer's own placement; Viv reads the scale and fetches finer tiles.
+ * Clip the lens group's image layers to the circle. Hidden, they stay mounted
+ * so their tiles keep loading. Magnification scales about the world point under
+ * the lens centre; Viv reads the scale and fetches finer tiles.
  */
 export function clipLensImageLayers(
   layers: Layer[],
-  maskExtension: LayerExtension,
   visible: boolean,
   magnify?: { centre: XY; factor: number },
 ): Layer[] {
@@ -134,8 +122,8 @@ export function clipLensImageLayers(
   return layers.map((layer) => {
     const own = layer.props.modelMatrix as Matrix4 | null | undefined;
     return layer.clone({
-      // Keep Viv's own extensions (its colour palette) and add the mask.
-      extensions: [...(layer.props.extensions ?? []), maskExtension],
+      // Keep Viv's own extensions (its colour palette).
+      extensions: [...(layer.props.extensions ?? []), LENS_MASK],
       maskId: LENS_MASK_LAYER_ID,
       visible,
       ...(zoom
@@ -146,10 +134,9 @@ export function clipLensImageLayers(
 }
 
 /**
- * The circle in world coordinates. A mask's texture is sized from its
- * layer's bounds, so a pixel-radius scatterplot (zero-area bounds) cannot
- * mask; the radius is converted from screen pixels for the current zoom.
- * Below full opacity the base should show through, so no backing disc.
+ * The mask circle, in world coordinates: a mask's texture is sized from its
+ * layer's bounds, so a pixel-radius point cannot mask. At full opacity a black
+ * disc goes under the lens images so the base group does not show through.
  */
 export function createLensOverlayLayers(opts: {
   center: XY;

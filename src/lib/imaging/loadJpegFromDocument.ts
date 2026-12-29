@@ -306,12 +306,9 @@ export function useSyncJpegChannelFolders(
 }
 
 /**
- * JPEG entries for the waypoint lens group. Each pyramid's loader reads one
- * folder map, and with baked contrast another group's channels live in other
- * folders, so the lens gets loaders of its own (the base loader's map is
- * rewritten in place when the reader switches groups). A loader is kept while
- * its folders are unchanged, so a base-group switch keeps the lens tiles.
- * Entries without the lens group's folders drop.
+ * With baked contrast another group's channels live in other folders, so the
+ * lens gets loaders of its own (the base loader's folder map is rewritten in
+ * place). Each is kept while its folders are unchanged.
  */
 export function useLensJpegLoaderEntries(
   jpegLoaderEntries: JpegLoaderEntry[],
@@ -340,7 +337,7 @@ export function useLensJpegLoaderEntries(
             lensGroupId,
           );
           if (!folders) return null;
-          const key = `${entry.imagePath}|${JSON.stringify(folders)}`;
+          const key = `${entry.sourceImageId}|${JSON.stringify(folders)}`;
           const lensEntry = keptRef.current.get(key) ?? {
             ...entry,
             channelFolders: folders,

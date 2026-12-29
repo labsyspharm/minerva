@@ -260,9 +260,8 @@ function buildImageLayers(args: {
   images?: Image[];
   orientationPreview?: ImageOrientationPreview | null;
   opacityPreview?: ImageOpacityPreview | null;
-  /** Keeps a second set of layers (the waypoint lens) apart from the first. */
+  /** Lens layers: id prefix and fade. */
   idPrefix?: string;
-  /** Multiplies every image's opacity (the lens fade). */
   opacityScale?: number;
 }): Layer[] {
   const dicomIndexList = args.dicomIndexList ?? [];
@@ -365,7 +364,6 @@ export function useViewerLayers(args: {
   opacityPreview?: ImageOpacityPreview | null;
   /** Authoring: bump after export to recreate GL layers (CDN omits). */
   remountKey?: string | number;
-  /** Waypoint lens group, drawn as a second set of layers (`buildLensImageLayers`). */
   lensGroupId?: string | null;
 }) {
   const {
@@ -510,8 +508,8 @@ export function useViewerLayers(args: {
     lensGroup,
   );
 
-  // An empty visibility map means "first group". The lens has to name its group.
-  // Live contrast/colour preview stays on the base image.
+  // An empty visibility map means "first group", so the lens names its own.
+  // Live contrast and colour previews stay on the base image.
   const lensSettings = useMemo(() => {
     if (!lensGroup) return null;
     const { sourceChannels, channelGroups } = channelsRef.current;
@@ -540,10 +538,7 @@ export function useViewerLayers(args: {
     lensJpegLoaderEntries,
   ]);
 
-  /**
-   * The lens group's layers at a given fade. The viewer owns the fade, so a
-   * drag rebuilds these layers there instead of re-rendering the app shell.
-   */
+  // The viewer owns the fade, so a fade drag doesn't re-render the app shell.
   const buildLensImageLayers = useMemo(
     () =>
       lensSettings

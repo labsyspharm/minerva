@@ -1,19 +1,17 @@
 import type { WaypointLens } from "@/lib/stores/documentSchema";
 
-// Waypoint lens rules shared by the story format, the editor and the ring.
-// Minerva Story 1.x started at 100px and resized 60–600.
-
-/** Minerva 1.x's starting and documented `"Rad": 100`. */
+/** Minerva 1.x's default `Rad`; it resized from 60 to 600 px. */
 export const LENS_DEFAULT_RADIUS_PX = 100;
 /** Smallest radius at which the ring's caps clear each other. */
 export const LENS_RADIUS_MIN_PX = 65;
 export const LENS_RADIUS_MAX_PX = 600;
 export const LENS_MAGNIFICATION_MAX = 20;
 
-/**
- * A lens with changes applied, in the form stories keep it: whole pixels, and
- * magnification to hundredths, left out at 1×. Undefined fields change nothing.
- */
+/** Tenths below 10×, whole numbers above, so the label fits its cap. */
+export const formatMagnification = (m: number) =>
+  `${m < 9.95 ? Math.round(m * 10) / 10 : Math.round(m)}×`;
+
+/** As stories keep it: whole pixels, magnification to hundredths and left out at 1×. */
 export function patchLens(
   lens: WaypointLens,
   patch: Partial<WaypointLens>,
@@ -31,10 +29,7 @@ export function patchLens(
   };
 }
 
-/**
- * A lens from Minerva 1.x's `"Lensing": {"Group": <name>, "Rad": <px>}`.
- * `toGroupId` resolves the group name; without it the name stays as written.
- */
+/** Minerva 1.x's `"Lensing": {"Group": <name>, "Rad": <px>}`. */
 export function lensFromMinerva(
   lensing: unknown,
   toGroupId: (group: string) => string = (group) => group,

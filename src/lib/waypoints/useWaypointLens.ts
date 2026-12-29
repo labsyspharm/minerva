@@ -7,7 +7,6 @@ import {
 import { useActiveWaypoint } from "@/lib/stores/useActiveWaypoint";
 import { patchLens } from "@/lib/waypoints/lensConfig";
 
-/** The lens the viewer should arm: whose group to draw, how wide, how magnified. */
 export type ActiveLens = {
   waypointId: string;
   groupId: string;
@@ -15,16 +14,15 @@ export type ActiveLens = {
   /** Screen pixels. */
   radius: number;
   magnification: number;
-  /** Authoring only: save a size or magnification set on the lens itself. */
+  /** Authoring only. */
   save?: (
     patch: Pick<Partial<WaypointLens>, "radius" | "magnification">,
   ) => void;
 };
 
 /**
- * Playback arms the lens of the waypoint on screen. Authoring arms it only
- * while that waypoint is open in the editor, so moving around the story
- * without editing a lens waypoint does not load the lens group's tiles.
+ * Playback: the waypoint on screen. Authoring: only the waypoint open in the
+ * editor, so browsing the story doesn't load lens tiles.
  */
 export function useWaypointLens(playback: boolean): ActiveLens | null {
   const activeWaypoint = useActiveWaypoint();

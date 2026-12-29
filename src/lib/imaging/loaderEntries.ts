@@ -31,10 +31,7 @@ export type JpegLoaderEntry = LoaderEntry & {
   groupChannelFolders?: Readonly<
     Record<string, Readonly<Record<number, string>>>
   >;
-  /**
-   * A second loader for the same pyramid reading other folders. The waypoint
-   * lens draws another group, whose baked contrast lives in other folders.
-   */
+  /** Same pyramid, other folders (the waypoint lens's group). */
   loaderForFolders: (channelFolders: Record<number, string>) => Loader;
 };
 

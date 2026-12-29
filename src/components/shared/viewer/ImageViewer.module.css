@@ -16,10 +16,7 @@
   pointer-events: auto;
 }
 
-/* Waypoint lens, after Minerva Story 1.x: a white edge with opacity sliding
-   over the top, resize at the lower right and magnification sliding under the
-   bottom (angles in LensRing). */
-/* Only the body and the caps take the pointer; the rest inherits none. */
+/* Waypoint lens. Only the body and the caps take the pointer. */
 .lensRing {
   position: absolute;
   z-index: 2;
@@ -78,9 +75,7 @@
   stroke-linejoin: round;
 }
 
-/* The lens's own spinner while tiles under it load, on a disc like the caps
-   so it reads on light and dark images. It waits a moment before showing, so
-   tiles that arrive quickly (a pan, a zoom step) do not make it flash. */
+/* Delayed, so quick tile loads don't flash it. */
 .lensSpinner {
   position: absolute;
   display: grid;
@@ -99,7 +94,6 @@
   }
 }
 
-/* Cap labels (opacity percentage, magnification); sized to fit inside a cap. */
 .lensLabel {
   fill: #fff;
   font-size: 10px;
@@ -110,7 +104,6 @@
   user-select: none;
 }
 
-/* Playback: names the lens group and turns the lens off/on (also "L"). */
 .lensChip {
   position: absolute;
   left: 50%;
