@@ -31,6 +31,8 @@ export type JpegLoaderEntry = LoaderEntry & {
   groupChannelFolders?: Readonly<
     Record<string, Readonly<Record<number, string>>>
   >;
+  /** Same pyramid, other folders (the waypoint lens's group). */
+  loaderForFolders: (channelFolders: Record<number, string>) => Loader;
 };
 
 export type LoaderListItem = {
